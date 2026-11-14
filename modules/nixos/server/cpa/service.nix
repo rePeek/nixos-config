@@ -27,6 +27,7 @@ let
     mkdir -p $out
     ln -s ${managementHtml} $out/management.html
   '';
+
 in
 {
   config = lib.mkIf cfg.enable {
@@ -66,7 +67,6 @@ in
         WorkingDirectory = cfg.dataDir;
 
         # 每次启动前从 Nix store 复制最新配置到可写目录。
-        # 管理面板运行时会写入此文件，所以不能用只读的 /etc 路径。
         ExecStartPre = "+${pkgs.coreutils}/bin/install -o cli-proxy-api -g cli-proxy-api -m 0600 ${cfg.configFile} ${cfg.configPath}";
 
         ExecStart = ''

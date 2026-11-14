@@ -36,14 +36,11 @@ let
     logging-to-file = false;
     usage-statistics-enabled = false;
 
+    # 管理 API 已关闭：不配置 secret-key 时 CPA 不注册 /v0/management 路由。
+    # 所有改动直接落到本文件，避免运行时状态与声明式配置分叉。
     remote-management = {
-      # 允许通过 Tailscale/LAN 访问管理面板。仅需本机访问时改回 false。
-      allow-remote = true;
-
-      # 空值表示关闭 Management API。
-      secret-key = "112358";
-
-      disable-control-panel = false;
+      allow-remote = false;
+      disable-control-panel = true;
 
       # 管理面板 static 资源通过 MANAGEMENT_STATIC_PATH 预置在 Nix store，
       # 不需要运行时自动更新。
