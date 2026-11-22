@@ -119,6 +119,7 @@ let
       + "\n"
       + builtins.readFile ./hyprland-binds-user.lua
     );
+    "animations.lua" = "${dmsHyprlandConfig}/hypr-animations.lua";
     "colors.lua" = "${dmsHyprlandConfig}/hypr-colors.lua";
     "cursor.lua" = "${dmsHyprlandConfig}/hypr-cursor.lua";
     "input.lua" = "${dmsHyprlandConfig}/hypr-input.lua";

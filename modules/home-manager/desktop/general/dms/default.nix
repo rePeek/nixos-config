@@ -3,11 +3,9 @@
   config,
   inputs,
   lib,
-  pkgs,
   ...
 }:
 let
-  quickshellPackage = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
   stylixColors = lib.attrByPath [ "lib" "stylix" "colors" "withHashtag" ] null config;
   stylixCursor = lib.attrByPath [ "stylix" "cursor" ] null config;
   stylixThemeEnabled = stylixColors != null;
@@ -181,7 +179,6 @@ in
 
   programs.dank-material-shell = {
     enable = lib.mkDefault true;
-    quickshell.package = lib.mkDefault quickshellPackage;
     systemd.enable = lib.mkDefault false;
     settings = lib.mkMerge [
       {

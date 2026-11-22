@@ -9,11 +9,9 @@ let
   desktopUsers = config.custom.desktop.users;
   primaryDesktopUser = if desktopUsers == [ ] then null else builtins.head desktopUsers;
   dmsCommand = lib.getExe config.programs.dank-material-shell.package;
-  quickshellPackage = inputs.quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default;
   dmsIdleInhibitCommand =
     state:
     pkgs.writeShellScript "dms-idle-inhibit-${state}" ''
-      export PATH=${lib.makeBinPath [ quickshellPackage ]}
       exec ${dmsCommand} ipc call inhibit ${state}
     '';
   cursorTheme = lib.attrByPath [ "stylix" "cursor" ] {
@@ -54,12 +52,10 @@ in
     programs.dank-material-shell = {
       enable = true;
       systemd.enable = false;
-      quickshell.package = quickshellPackage;
     };
 
     programs.dms-greeter = {
       enable = true;
-      quickshell.package = quickshellPackage;
       compositor = {
         name = "hyprland";
         customConfig = ''
