@@ -45,6 +45,8 @@
 
   home = {
     packages = with pkgs; [
+      gh
+      gh-dash
       git-filter-repo
 
       git-repo
