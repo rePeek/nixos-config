@@ -189,6 +189,7 @@ in
         cursorSettings = dmsCursorSettings;
         hyprlandLayoutRadiusOverride = 4;
         osdInputMethodEnabled = false;
+        osdVolumeEnabled = false;
 
         customPowerActionLogout = "uwsm stop";
         lockScreenPowerOffMonitorsOnLock = true;
