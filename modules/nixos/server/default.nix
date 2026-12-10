@@ -6,6 +6,7 @@
     ./bili-sync.nix
     ./cpa
     ./fhs.nix
+    ./herdr-core.nix
     ./mihomo.nix
     ./pi.nix
     ../../user

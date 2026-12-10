@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -12,6 +12,8 @@
   ];
 
   config = {
+    environment.systemPackages = [ pkgs.herdr-desktop ];
+
     custom = {
       desktop = {
         theme = {
