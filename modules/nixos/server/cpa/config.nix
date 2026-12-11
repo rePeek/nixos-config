@@ -42,8 +42,7 @@ let
       allow-remote = false;
       disable-control-panel = true;
 
-      # 管理面板 static 资源通过 MANAGEMENT_STATIC_PATH 预置在 Nix store，
-      # 不需要运行时自动更新。
+      # 面板已禁用，同时禁止运行时自动下载更新。
       disable-auto-update-panel = true;
     };
 

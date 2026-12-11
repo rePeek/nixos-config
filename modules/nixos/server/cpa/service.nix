@@ -14,20 +14,6 @@ let
 
   cpa = inputs.llm-agents.packages.${system}.cli-proxy-api;
 
-  # 构建时从 GitHub Release 下载管理面板 HTML，存入 Nix store。
-  # 更新 CPA 版本后如果面板也更新了，需要同步更新 hash。
-  # 获取最新 hash:
-  #   nix-prefetch-url https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/download/<tag>/management.html
-  managementHtml = pkgs.fetchurl {
-    url = "https://github.com/router-for-me/Cli-Proxy-API-Management-Center/releases/download/v1.19.1/management.html";
-    sha256 = "0hv71qc843xxa6kfrclyq3iilq039z4j2n48mhw7pa2c5g7s5j68";
-  };
-
-  managementStaticDir = pkgs.runCommand "cpa-management-static" { } ''
-    mkdir -p $out
-    ln -s ${managementHtml} $out/management.html
-  '';
-
 in
 {
   config = lib.mkIf cfg.enable {
@@ -54,9 +40,6 @@ in
       wantedBy = [ "multi-user.target" ];
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
-
-      # 管理面板 static 资源预置在 Nix store，避免运行时下载。
-      environment.MANAGEMENT_STATIC_PATH = "${managementStaticDir}";
 
       serviceConfig = {
         Type = "simple";
