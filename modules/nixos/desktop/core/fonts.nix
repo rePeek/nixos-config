@@ -43,9 +43,8 @@
         source-han-serif # 思源宋体
         source-han-mono # 思源等宽
 
-        # 霞鹜文楷 屏幕阅读版
-        # https://github.com/lxgw/LxgwWenKai-Screen
-        lxgw-wenkai-screen
+        # 霞鹜文楷标准版
+        lxgw-wenkai
 
         # Maple Mono NF CN (连字 未微调版，适用于高分辨率屏幕)
         # Full version, embed with nerdfonts icons, Chinese and Japanese glyphs
@@ -58,18 +57,17 @@
         # https://catcat.cc/post/2021-03-07/
         defaultFonts = {
           serif = [
-            # 西文: 衬线字体（笔画末端有修饰(衬线)的字体，通常用于印刷。）
+            "LXGW WenKai"
             "Source Serif 4"
-            # 中文: 宋体（港台称明體）
+            # 中文宋体回退
             "Source Han Serif SC" # 思源宋体
             "Source Han Serif TC"
           ];
           # SansSerif 也简写做 Sans, Sans 在法语中就是「without」或者「无」的意思
           sansSerif = [
-            # 西文: 无衬线字体（指笔画末端没有修饰(衬线)的字体，通常用于屏幕显示）
+            "LXGW WenKai"
             "Source Sans 3"
-            # 中文: 黑体
-            "LXGW WenKai Screen" # 霞鹜文楷 屏幕阅读版
+            # 中文黑体回退
             "Source Han Sans SC" # 思源黑体
             "Source Han Sans TC"
           ];

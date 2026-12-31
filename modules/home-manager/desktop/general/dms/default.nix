@@ -209,7 +209,7 @@ in
           clockDateFormat = "ddd d";
           lockDateFormat = "dddd, MMMM d";
 
-          fontFamily = "Maple Mono NF CN";
+          fontFamily = lib.attrByPath [ "stylix" "fonts" "sansSerif" "name" ] "LXGW WenKai" config;
           monoFontFamily = "Maple Mono NF CN";
           terminalsAlwaysDark = false;
           matugenTemplateGhostty = false;

@@ -78,12 +78,12 @@ in
 
       fonts = {
         serif = {
-          package = pkgs.source-serif;
-          name = "Source Serif 4";
+          package = pkgs.lxgw-wenkai;
+          name = "LXGW WenKai";
         };
         sansSerif = {
-          package = pkgs.source-sans;
-          name = "Source Sans 3";
+          package = pkgs.lxgw-wenkai;
+          name = "LXGW WenKai";
         };
         monospace = {
           package = pkgs.maple-mono.NF-CN-unhinted;

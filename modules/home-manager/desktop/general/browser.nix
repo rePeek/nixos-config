@@ -30,6 +30,12 @@ in
           # 浏览器语言：简体中文
           "intl.locale.requested" = "zh-CN";
 
+          # 默认使用文楷，但仍允许网页指定自己的字体。
+          "font.name.sans-serif.x-western" = "LXGW WenKai";
+          "font.name.sans-serif.zh-CN" = "LXGW WenKai";
+          "font.name.serif.x-western" = "LXGW WenKai";
+          "font.name.serif.zh-CN" = "LXGW WenKai";
+
           # 禁用 Firefox 数据收集与使用
           "datareporting.healthreport.uploadEnabled" = false;
           "browser.discovery.enabled" = false;
