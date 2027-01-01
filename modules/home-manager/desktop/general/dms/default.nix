@@ -190,6 +190,7 @@ in
         hyprlandLayoutRadiusOverride = 4;
         osdInputMethodEnabled = false;
         osdVolumeEnabled = false;
+        osdMediaVolumeEnabled = false;
 
         customPowerActionLogout = "uwsm stop";
         lockScreenPowerOffMonitorsOnLock = true;
