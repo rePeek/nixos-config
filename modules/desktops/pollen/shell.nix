@@ -107,7 +107,7 @@
             group = [
               {
                 id = "g1";
-                accordion = true;
+                accordion = false;
                 background.enabled = false;
                 members = [
                   "tray"
