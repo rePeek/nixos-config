@@ -55,7 +55,15 @@ in
           locked_timeout = 30;
         };
       };
-      wallpaper.directory = "${config.home.homeDirectory}/${config.custom.desktop.defaults.wallpaper.collectionDirectory}";
+      wallpaper = {
+        directory = "${config.home.homeDirectory}/${config.custom.desktop.defaults.wallpaper.collectionDirectory}";
+        automation = {
+          enabled = true;
+          order = "random";
+          # Pollen has no startup-only mode; use its maximum interval.
+          interval_seconds = 86400;
+        };
+      };
     };
   };
 }
