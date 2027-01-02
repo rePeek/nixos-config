@@ -105,6 +105,7 @@
               {
                 id = "g1";
                 accordion = true;
+                background.enabled = false;
                 members = [
                   "tray"
                   "brightness"
