@@ -31,81 +31,78 @@ in
         };
       };
 
-      config = lib.mkMerge [
-        {
-          custom.users.enabled = [ "asen" ];
-
-          home-manager.users.asen.imports = [ m.homeManager.asen ];
+      config = {
+        custom = {
+          users.enabled = [ "asen" ];
         }
-        (lib.mkIf (lib.elem "asen" config.custom.users.enabled) (
-          {
-            users.users.asen = {
-              isNormalUser = true;
-              description = "asen";
-              home = "/home/asen";
-              inherit (cfg) extraGroups;
-              shell = pkgs.fish;
-              openssh.authorizedKeys.keys = config.custom.ssh.sharedAuthorizedKeys;
-            };
+        // lib.optionalAttrs hasDesktopAvatar {
+          desktop.avatar.users.asen = lib.mkDefault ../../../assets/avatars/asen.jpg;
+        };
 
-            programs.fish.enable = true;
+        home-manager.users.asen.imports = [ m.homeManager.asen ];
 
-            age.secrets.gpg-signing-key = {
-              file = ../../../secrets/gpg-signing-key.age;
-              owner = "asen";
-              mode = "0400";
-            };
+        users.users.asen = {
+          isNormalUser = true;
+          description = "asen";
+          home = "/home/asen";
+          inherit (cfg) extraGroups;
+          shell = pkgs.fish;
+          openssh.authorizedKeys.keys = config.custom.ssh.sharedAuthorizedKeys;
+        };
 
-            programs.gnupg.agent = {
-              enable = true;
-              enableSSHSupport = true;
-              pinentryPackage = pkgs.pinentry-curses;
-              settings = {
-                default-cache-ttl = 43200;
-                max-cache-ttl = 43200;
-              };
-            };
+        programs.fish.enable = true;
 
-            systemd.services.gpg-import-signing-key = {
-              description = "Import GPG signing key for asen";
+        age.secrets.gpg-signing-key = {
+          file = ../../../secrets/gpg-signing-key.age;
+          owner = "asen";
+          mode = "0400";
+        };
 
-              wantedBy = [ "multi-user.target" ];
+        programs.gnupg.agent = {
+          enable = true;
+          enableSSHSupport = true;
+          pinentryPackage = pkgs.pinentry-curses;
+          settings = {
+            default-cache-ttl = 43200;
+            max-cache-ttl = 43200;
+          };
+        };
 
-              serviceConfig = {
-                Type = "oneshot";
-                User = "asen";
+        systemd.services.gpg-import-signing-key = {
+          description = "Import GPG signing key for asen";
 
-                Environment = [
-                  "HOME=/home/asen"
-                  "GNUPGHOME=/home/asen/.gnupg"
-                ];
-              };
+          wantedBy = [ "multi-user.target" ];
 
-              script = ''
-                mkdir -p "$GNUPGHOME"
-                chmod 700 "$GNUPGHOME"
+          serviceConfig = {
+            Type = "oneshot";
+            User = "asen";
 
-                if ! ${pkgs.gnupg}/bin/gpg \
-                  --list-secret-keys "${gpgFingerprint}" >/dev/null 2>&1
-                then
-                  ${pkgs.gnupg}/bin/gpg \
-                    --batch \
-                    --import ${config.age.secrets.gpg-signing-key.path}
-                fi
-              '';
-            };
+            Environment = [
+              "HOME=/home/asen"
+              "GNUPGHOME=/home/asen/.gnupg"
+            ];
+          };
 
-            # Allow the user's flakes and command-line invocations to opt into extra substituters.
-            nix.settings = {
-              trusted-users = [ "asen" ];
-              allowed-users = [ "asen" ];
-            };
-          }
-          // lib.optionalAttrs hasDesktopAvatar {
-            custom.desktop.avatar.users.asen = lib.mkDefault ../../../assets/avatars/asen.jpg;
-          }
-        ))
-      ];
+          script = ''
+            mkdir -p "$GNUPGHOME"
+            chmod 700 "$GNUPGHOME"
+
+            if ! ${pkgs.gnupg}/bin/gpg \
+              --list-secret-keys "${gpgFingerprint}" >/dev/null 2>&1
+            then
+              ${pkgs.gnupg}/bin/gpg \
+                --batch \
+                --import ${config.age.secrets.gpg-signing-key.path}
+            fi
+          '';
+        };
+
+        # Allow the user's flakes and command-line invocations to opt into extra substituters.
+        nix.settings = {
+          trusted-users = [ "asen" ];
+          allowed-users = [ "asen" ];
+        };
+      };
     };
 
   flake.modules.homeManager.asen = _: {

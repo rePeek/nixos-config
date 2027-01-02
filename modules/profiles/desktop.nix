@@ -11,7 +11,6 @@ in
       m.nixos.bluetooth
       m.nixos.desktop-base
       m.nixos.desktop-fonts
-      m.nixos.desktop-users
       m.nixos.flatpak
       m.nixos.gaming
       m.nixos.graphics

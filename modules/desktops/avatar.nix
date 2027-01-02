@@ -9,7 +9,7 @@ _: {
     }:
     let
       cfg = config.custom.desktop.avatar;
-      desktopUsers = config.custom.desktop.users;
+      desktopUsers = config.custom.users.enabled;
       configuredUsers = lib.attrNames cfg.users;
       invalidUsers = lib.filter (username: !(lib.elem username desktopUsers)) configuredUsers;
       storeAvatars = lib.mapAttrs (
@@ -105,7 +105,7 @@ _: {
           {
             assertion = invalidUsers == [ ];
             message =
-              "custom.desktop.avatar.users contains users not listed in custom.desktop.users: "
+              "custom.desktop.avatar.users contains users not listed in custom.users.enabled: "
               + lib.concatStringsSep ", " invalidUsers;
           }
         ];
