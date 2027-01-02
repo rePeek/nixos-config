@@ -27,15 +27,10 @@
       };
     };
 
-    home.users.asen.desktop.hyprland.outputRules = [
-      {
-        output = "DP-1";
-        mode = "preferred";
-        position = "auto";
-        scale = "1.25";
-        transform = 2;
-      }
-    ];
+    home.users.asen.desktop.umbriel.outputs.DP-1 = {
+      scale = 1.25;
+      transform = "180";
+    };
 
     core = {
       kernel.cachyos = {

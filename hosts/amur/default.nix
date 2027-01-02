@@ -40,14 +40,10 @@
 
       desktop.extra.enable = true;
 
-      desktop.hyprland.outputRules = [
-        {
-          output = "desc:Microstep MAG 271QPX E2";
-          mode = "2560x1440@239.99";
-          position = "auto";
-          scale = "1.25";
-        }
-      ];
+      desktop.umbriel.outputs.DP-2 = {
+        mode = "2560x1440@239.99";
+        scale = 1.25;
+      };
     };
 
     core.kernel.cachyos = {

@@ -9,39 +9,6 @@
 let
   desktopUsers = lib.attrByPath [ "custom" "desktop" "users" ] [ ] config;
 
-  monitorRuleType = lib.types.submodule {
-    options = {
-      output = lib.mkOption {
-        type = lib.types.str;
-        description = "Hyprland output name, for example DP-1.";
-      };
-
-      mode = lib.mkOption {
-        type = lib.types.str;
-        default = "preferred";
-        description = "Hyprland monitor mode, for example preferred or 2560x1440@164.80.";
-      };
-
-      position = lib.mkOption {
-        type = lib.types.str;
-        default = "auto";
-        description = "Hyprland monitor position, for example auto or 0x0.";
-      };
-
-      scale = lib.mkOption {
-        type = lib.types.str;
-        default = "auto";
-        description = "Hyprland monitor scale, for example auto or 1.";
-      };
-
-      transform = lib.mkOption {
-        type = lib.types.nullOr lib.types.int;
-        default = null;
-        description = "Hyprland monitor transform. Use 2 for an upside-down physical display.";
-      };
-    };
-  };
-
   userType = lib.types.submodule {
     options = {
       extraPackages = lib.mkOption {
@@ -50,10 +17,10 @@ let
         description = "Extra Home Manager packages for this user on this host.";
       };
 
-      desktop.hyprland.outputRules = lib.mkOption {
-        type = lib.types.listOf monitorRuleType;
-        default = [ ];
-        description = "Host-specific Hyprland monitor rules for this user.";
+      desktop.umbriel.outputs = lib.mkOption {
+        type = lib.types.attrsOf (pkgs.formats.toml { }).type;
+        default = { };
+        description = "Host-specific Umbriel output settings keyed by display connector or identity.";
       };
 
       desktop.extra.enable = lib.mkEnableOption "extra desktop applications for this user";
@@ -77,7 +44,7 @@ let
       home.packages = userCfg.extraPackages;
     }
     // lib.optionalAttrs userDesktopRole {
-      custom.desktop.hyprland.outputRules = userCfg.desktop.hyprland.outputRules;
+      custom.desktop.umbriel.outputs = userCfg.desktop.umbriel.outputs;
       custom.desktop.extra.enable = userCfg.desktop.extra.enable;
     };
 in

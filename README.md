@@ -67,8 +67,8 @@ git submodule update --init --recursive
 - 仅单台机器使用的网络和服务配置保留在对应的 `hosts/<host>/` 下；例如 `sumatran` 的网络和媒体服务、`amur` 的 ComfyUI。
 - 系统用户 profile 位于 `modules/user/<name>/nixos.nix`，由 `custom.users.enabled` 选择。
 - Home Manager 用户 profile 位于 `modules/user/<name>/home.nix`。有桌面角色的用户使用 `modules/home-manager/desktop/`，其他用户使用 `modules/home-manager/server/`。
-- `custom.home.users.<name>` 用于主机级 Home Manager 覆盖：额外包、额外桌面应用和 Hyprland 显示器规则。
-- `custom.*` 是仓库的意图层。主要命名空间包括 `custom.boot`、`custom.core.{kernel,power,tailscale}`、`custom.server.{agenix,bili-sync,cpa,fhs,mihomo,virtualization}`、`custom.desktop.{avatar,gaming,nvidia,theme}` 和 `custom.desktop.users`。Home Manager 还提供 `custom.desktop.{cs2,extra,hyprland}`。
+- `custom.home.users.<name>` 用于主机级 Home Manager 覆盖：额外包、额外桌面应用和 Umbriel 显示器设置。
+- `custom.*` 是仓库的意图层。主要命名空间包括 `custom.boot`、`custom.core.{kernel,power,tailscale}`、`custom.server.{agenix,bili-sync,cpa,fhs,mihomo,virtualization}`、`custom.desktop.{avatar,gaming,nvidia,theme}` 和 `custom.desktop.users`。Home Manager 还提供 `custom.desktop.{cs2,extra,umbriel}`。
 
 ## 开发与验证
 

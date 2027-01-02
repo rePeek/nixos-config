@@ -5,7 +5,7 @@
 }:
 {
   imports = [
-    ./dank-material-shell.nix
+    ./pollen.nix
   ];
 
   options.custom.desktop = {

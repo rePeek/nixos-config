@@ -40,25 +40,9 @@
       url = "github:xddxdd/nix-cachyos-kernel/release";
     };
 
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell";
+    pollen = {
+      url = "github:noctalia-dev/pollen";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dank-greeter = {
-      url = "github:AvengeMedia/dank-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dank-qml-common.follows = "dms/dank-qml-common";
-    };
-
-    quickshell = {
-      url = "github:quickshell-mirror/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    aquamarine = {
-      url = "github:hyprwm/aquamarine/main";
-      flake = false;
     };
 
     disko = {

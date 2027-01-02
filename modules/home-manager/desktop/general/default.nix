@@ -12,9 +12,9 @@
     ./flatpak.nix
     ./media.nix
     ./office.nix
+    ./pollen.nix
     ./terminal.nix
     ./wallpaper.nix
-    ./dms
   ];
 
   config = {

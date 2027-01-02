@@ -92,7 +92,7 @@ modules/nixos/
 │   ├── nvidia.nix
 │   ├── theme.nix
 │   ├── core/                    # 图形、音频、蓝牙、输入法、字体、基础工具和 Wayland portal
-│   ├── shell/                   # DMS shell、Hyprland session 和 greeter
+│   ├── shell/                   # Pollen 桌面会话和 greetd 登录界面
 └── home-manager.nix             # 加载用户 Home Manager role 并应用主机级 custom.home.users.* 默认值
 ```
 
@@ -102,7 +102,7 @@ modules/nixos/
 modules/home-manager/
 ├── server/                      # server 用户环境，基础 CLI、shell、Helix、Git、Zellij、LLM agents 等
 ├── desktop/                     # desktop 用户环境，继承 server
-│   ├── general/                 # 所有 desktop 用户固定启用的 GUI 软件、默认应用、DMS 和 Hyprland 配置
+│   ├── general/                 # 所有 desktop 用户固定启用的 GUI 软件、默认应用和 Pollen 配置
 │   ├── extra/                   # 通过 custom.desktop.extra.enable 启用的额外 GUI 软件
 │   └── cs-config/               # 通过 custom.desktop.cs2.enable 启用的 CS2 launcher 和 autoexec
 ```
@@ -184,7 +184,7 @@ modules/user/
 - 模块内部负责把 `custom.*` profile 展开为具体的 `hardware.*`、`services.*`、`programs.*`、`virtualisation.*` 等原生配置；主机文件只保留 profile 选择和无法抽象的机器事实，例如 PCI Bus ID、UUID、hostname、用户名和端口。
 - 可复用模块应提供保守默认值，避免启用只有特定硬件、特定角色或特定部署场景才需要的能力；这类能力应通过明确的 role、mode 或子 profile 开启。
 - 系统用户账号定义放在 `modules/user/<username>/nixos.nix`，server 和 desktop 主机通过 `custom.users.enabled` 声明启用哪些用户；主机专属 groups 或 SSH authorized keys 通过对应用户子选项追加，不再为每台主机维护重复的 `user.nix`。
-- Home Manager 用户身份差异放在 `modules/user/<username>/home.nix`；用户环境 role 放在 `modules/home-manager/server/` 和 `modules/home-manager/desktop/`；主机只通过 `custom.home.users.<username>` 声明额外用户包、Hyprland 输出规则等主机差异，不再为每台主机维护重复的 `users/<username>.nix`。
+- Home Manager 用户身份差异放在 `modules/user/<username>/home.nix`；用户环境 role 放在 `modules/home-manager/server/` 和 `modules/home-manager/desktop/`；主机只通过 `custom.home.users.<username>` 声明额外用户包、Umbriel 显示器设置等主机差异，不再为每台主机维护重复的 `users/<username>.nix`。
 
 ### 3.4 命名
 

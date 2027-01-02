@@ -10,8 +10,7 @@ _:
       wireplumber.enable = true;
       wireplumber.extraConfig."10-bluetooth-profile-switching" = {
         "wireplumber.settings" = {
-          # DMS provides an explicit A2DP/HFP selector. Keep manual selections
-          # stable instead of restoring A2DP when the last capture stream ends.
+          # Keep manual A2DP/HFP selections stable when a capture stream ends.
           "bluetooth.autoswitch-to-headset-profile" = false;
         };
       };
