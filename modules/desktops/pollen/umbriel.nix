@@ -25,6 +25,8 @@
       toml = pkgs.formats.toml { };
       packages = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
       terminal = config.home.sessionVariables.TERMINAL or "ghostty";
+      appearance = config.custom.desktop.appearance;
+      animations = config.custom.desktop.animations.settings;
     in
     {
       options.custom.desktop.umbriel.outputs = lib.mkOption {
@@ -36,61 +38,64 @@
       config = {
         home.sessionVariables.WINEDLLOVERRIDES = lib.mkDefault "winemenubuilder.exe=d";
 
-        xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel.toml" {
-          include.files = [ "${packages.pollen-session}/share/pollen-session/umbriel.toml" ];
-          general.xwayland_native_resolution = true;
-          output = config.custom.desktop.umbriel.outputs;
+        xdg.configFile."umbriel/config.toml".source = toml.generate "umbriel.toml" (
+          {
+            include.files = [ "${packages.pollen-session}/share/pollen-session/umbriel.toml" ];
+            general.xwayland_native_resolution = true;
+            output = config.custom.desktop.umbriel.outputs;
 
-          appearance = {
-            prefer_no_csd = true;
-            border_width = 0;
-            outer_border_width = 0;
-            corner_radius = 12;
+            appearance = {
+              prefer_no_csd = true;
+              border_width = 0;
+              outer_border_width = 0;
+              corner_radius = appearance.radius;
 
-            blur = {
-              enabled = true;
-              optimized = true;
-              passes = 2;
-              radius = 3;
-              noise = 0.02;
-              brightness = 0.9;
-              contrast = 0.9;
-              saturation = 1.1;
+              blur = {
+                enabled = true;
+                optimized = true;
+                passes = 2;
+                radius = 3;
+                noise = 0.02;
+                brightness = 0.9;
+                contrast = 0.9;
+                saturation = 1.1;
+              };
+
+              shadow = {
+                enabled = true;
+                softness = 25;
+                offset_x = 0;
+                offset_y = 5;
+              };
             };
 
-            shadow = {
-              enabled = true;
-              softness = 25;
-              offset_x = 0;
-              offset_y = 5;
+            layout = {
+              mode = "scrolling";
+              inherit (appearance) gap;
+              scrolling = {
+                default_extent_fraction = 0.5;
+                center_underfull_strip = false;
+              };
             };
-          };
 
-          layout = {
-            mode = "scrolling";
-            gap = 4;
-            scrolling = {
-              default_extent_fraction = 0.5;
-              center_underfull_strip = false;
+            keybinds = {
+              "Mod+Return" = "spawn ${terminal}";
+              "Alt+Return" = "spawn ${terminal}";
+              "Mod+Shift+E" = "spawn ${terminal} -e yazi";
+              "Mod+B" = "spawn firefox";
+              "Mod+D" = "spawn pollen-msg panel-toggle launcher";
+              "Mod+Escape" = "session-lock";
+              "Alt+Escape" = "session-lock";
+              "Mod+Shift+Escape" = "spawn pollen-msg panel-toggle session";
+              "Mod+Shift+S" = "screenshot-region";
+              "Ctrl+Shift+S" = "screenshot-region";
+              "Mod+Shift+Print" = "screenshot-window";
+              "Mod+W" = "spawn pollen-msg wallpaper-next";
+              "Mod+Shift+W" = "spawn pollen-msg wallpaper-previous";
             };
-          };
-
-          keybinds = {
-            "Mod+Return" = "spawn ${terminal}";
-            "Alt+Return" = "spawn ${terminal}";
-            "Mod+Shift+E" = "spawn ${terminal} -e yazi";
-            "Mod+B" = "spawn firefox";
-            "Mod+D" = "spawn pollen-msg panel-toggle launcher";
-            "Mod+Escape" = "session-lock";
-            "Alt+Escape" = "session-lock";
-            "Mod+Shift+Escape" = "spawn pollen-msg panel-toggle session";
-            "Mod+Shift+S" = "screenshot-region";
-            "Ctrl+Shift+S" = "screenshot-region";
-            "Mod+Shift+Print" = "screenshot-window";
-            "Mod+W" = "spawn pollen-msg wallpaper-next";
-            "Mod+Shift+W" = "spawn pollen-msg wallpaper-previous";
-          };
-        };
+          }
+          // animations
+        );
       };
     };
 }

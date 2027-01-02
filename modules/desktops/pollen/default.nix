@@ -26,6 +26,8 @@ in
 
   flake.modules.homeManager.desktop-pollen = {
     imports = [
+      m.homeManager.pollen-appearance
+      m.homeManager.pollen-animations
       m.homeManager.umbriel
       m.homeManager.pollen-shell
       m.homeManager.wallpaper

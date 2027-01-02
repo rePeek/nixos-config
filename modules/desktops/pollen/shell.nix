@@ -53,14 +53,15 @@
     }:
     let
       toml = pkgs.formats.toml { };
+      appearance = config.custom.desktop.appearance;
     in
     {
       xdg.configFile."pollen/config.toml".source = toml.generate "pollen.toml" {
         shell = {
-          corner_radius_scale = 1.0;
+          corner_radius_scale = appearance.radius / 12.0;
           screen_corners = {
             enabled = true;
-            size = 20;
+            size = appearance.radius + appearance.gap * 2;
           };
           material = {
             background_opacity = 1.0;
@@ -73,7 +74,7 @@
           order = [ "default" ];
           default = {
             position = "left";
-            radius = 16;
+            radius = appearance.radius + appearance.gap;
             concave_edge_corners = true;
             thickness = 44;
             margin_ends = 0;
