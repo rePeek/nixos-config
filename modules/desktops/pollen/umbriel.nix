@@ -45,7 +45,7 @@
             prefer_no_csd = true;
             border_width = 0;
             outer_border_width = 0;
-            corner_radius = 4;
+            corner_radius = 12;
 
             blur = {
               enabled = true;

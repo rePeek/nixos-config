@@ -57,9 +57,10 @@
     {
       xdg.configFile."pollen/config.toml".source = toml.generate "pollen.toml" {
         shell = {
+          corner_radius_scale = 1.0;
           screen_corners = {
             enabled = true;
-            size = 22;
+            size = 20;
           };
           material = {
             background_opacity = 1.0;
@@ -72,11 +73,13 @@
           order = [ "default" ];
           default = {
             position = "left";
-            thickness = 61;
+            radius = 16;
+            concave_edge_corners = true;
+            thickness = 44;
             margin_ends = 0;
-            padding = 16;
-            widget_spacing = 14;
-            scale = 1.25;
+            padding = 10;
+            widget_spacing = 10;
+            scale = 1.0;
             start = [
               "session"
               "workspaces"
