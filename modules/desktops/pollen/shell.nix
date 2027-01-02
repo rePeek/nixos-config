@@ -56,24 +56,59 @@
     in
     {
       xdg.configFile."pollen/config.toml".source = toml.generate "pollen.toml" {
+        shell = {
+          screen_corners = {
+            enabled = true;
+            size = 22;
+          };
+          material = {
+            background_opacity = 1.0;
+            outline_width = 0;
+            shadow = true;
+          };
+        };
+
         bar = {
           order = [ "default" ];
           default = {
-            position = "top";
-            margin_ends = "5%";
-            widget_spacing = 10;
+            position = "left";
+            thickness = 61;
+            margin_ends = 0;
+            padding = 16;
+            widget_spacing = 14;
+            scale = 1.25;
             start = [
+              "session"
               "workspaces"
+              "media"
               "active_window"
             ];
-            end = [
-              "tray"
-              "privacy"
+            center = [
+              "launcher"
+              "theme_mode"
+              "clipboard"
               "notifications"
-              "network"
-              "volume"
+              "bluetooth"
               "battery"
-              "control-center"
+              "screenshot"
+            ];
+            end = [
+              "privacy"
+              "group:g1"
+              "clock"
+            ];
+            group = [
+              {
+                id = "g1";
+                accordion = true;
+                members = [
+                  "tray"
+                  "brightness"
+                  "volume"
+                  "network"
+                  "sysmon"
+                ];
+              }
             ];
           };
         };
