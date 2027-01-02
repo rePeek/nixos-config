@@ -59,6 +59,7 @@ in
             programs.gnupg.agent = {
               enable = true;
               enableSSHSupport = true;
+              pinentryPackage = pkgs.pinentry-curses;
               settings = {
                 default-cache-ttl = 43200;
                 max-cache-ttl = 43200;
@@ -107,19 +108,10 @@ in
       ];
     };
 
-  flake.modules.homeManager.asen = { pkgs, ... }: {
+  flake.modules.homeManager.asen = _: {
     home.file = {
       ".face".source = ../../../assets/avatars/asen.jpg;
       ".face.icon".source = ../../../assets/avatars/asen.jpg;
-    };
-
-    services.gpg-agent = {
-      enable = true;
-      defaultCacheTtl = 604800;
-      maxCacheTtl = 604800;
-      defaultCacheTtlSsh = 604800;
-      maxCacheTtlSsh = 604800;
-      pinentry.package = pkgs.pinentry-curses;
     };
 
     programs.git.settings = {
