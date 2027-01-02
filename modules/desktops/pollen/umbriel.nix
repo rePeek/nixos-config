@@ -74,6 +74,21 @@
               };
             };
 
+            window_rule = [
+              {
+                match = {
+                  app_id = "^org[.]telegram[.]desktop$";
+                  initial_title = "^(媒体查看器|[Mm]edia [Vv]iewer)$";
+                };
+                default_floating = true;
+                default_floating_size = {
+                  width = 0.8;
+                  height = 0.85;
+                };
+                windowed_fullscreen = true;
+              }
+            ];
+
             keybinds = {
               "Mod+Return" = "spawn ${terminal}";
               "Alt+Return" = "spawn ${terminal}";
