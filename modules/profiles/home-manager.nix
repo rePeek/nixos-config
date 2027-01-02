@@ -1,8 +1,5 @@
 # Shared NixOS-side Home Manager integration.
-{ inputs, config, ... }:
-let
-  m = config.flake.modules.homeManager;
-in
+{ inputs, ... }:
 {
   flake.modules.nixos.home-manager = {
     imports = [ inputs.home-manager.nixosModules.home-manager ];
@@ -11,8 +8,6 @@ in
       useGlobalPkgs = true;
       useUserPackages = true;
       backupFileExtension = "bkp";
-
-      sharedModules = [ m.desktop ];
 
       extraSpecialArgs = { inherit inputs; };
     };

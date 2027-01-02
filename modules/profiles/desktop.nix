@@ -23,6 +23,12 @@ in
     ];
   };
 
+  flake.modules.nixos.desktop-home = {
+    imports = [ m.nixos.home-manager ];
+
+    home-manager.sharedModules = [ m.homeManager.desktop ];
+  };
+
   flake.modules.homeManager.desktop = {
     imports = [
       m.homeManager.cli

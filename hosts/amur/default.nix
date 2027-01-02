@@ -11,9 +11,10 @@ in
     modules = [
       inputs.disko.nixosModules.disko
       inputs.leigod.nixosModules.default
-      nixosModules.home-manager
+      nixosModules.desktop-home
       nixosModules.desktop
       nixosModules.desktop-pollen
+      nixosModules.user-asen
       nixosModules.amur
     ];
   };
@@ -25,7 +26,6 @@ in
       boot.mode = "uefi";
 
       users = {
-        enabled = [ "asen" ];
         asen.extraGroups = [
           "networkmanager"
           "wheel"
@@ -70,8 +70,6 @@ in
       sharedModules = [ homeManagerModules.desktop-pollen ];
 
       users.asen = {
-        imports = [ homeManagerModules.asen ];
-
         home.packages = with pkgs; [
           blender
           libva-utils

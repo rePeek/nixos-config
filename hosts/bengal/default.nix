@@ -9,9 +9,10 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.disko.nixosModules.disko
-      nixosModules.home-manager
+      nixosModules.desktop-home
       nixosModules.desktop
       nixosModules.desktop-pollen
+      nixosModules.user-asen
       nixosModules.bengal
     ];
   };
@@ -23,7 +24,6 @@ in
       boot.mode = "uefi";
 
       users = {
-        enabled = [ "asen" ];
         asen = {
           extraGroups = [
             "networkmanager"
@@ -56,8 +56,6 @@ in
       sharedModules = [ homeManagerModules.desktop-pollen ];
 
       users.asen = {
-        imports = [ homeManagerModules.asen ];
-
         custom.desktop.umbriel.outputs.DP-1 = {
           scale = 1.25;
           transform = "180";
