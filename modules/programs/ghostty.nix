@@ -1,6 +1,6 @@
 # General Ghostty terminal defaults for the desktop profile.
 _: {
-  flake.modules.homeManager.desktop = { lib, ... }: {
+  flake.modules.homeManager.ghostty = { lib, ... }: {
     config = {
       home.sessionVariables.TERMINAL = lib.mkDefault "ghostty";
 

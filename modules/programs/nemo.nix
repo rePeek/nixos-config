@@ -1,6 +1,6 @@
 # General file manager defaults for the desktop profile.
 _: {
-  flake.modules.homeManager.desktop = { pkgs, ... }: {
+  flake.modules.homeManager.nemo = { pkgs, ... }: {
     config = {
       home.packages = with pkgs; [
         nemo

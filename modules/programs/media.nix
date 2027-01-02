@@ -1,7 +1,7 @@
 # General media application defaults for the desktop profile.
 # imv and mpv are installed via nixpkgs.
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.media =
     { lib, pkgs, ... }:
     let
       imageMimeTypes = [

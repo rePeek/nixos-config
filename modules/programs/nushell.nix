@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = { lib, ... }: {
+  flake.modules.homeManager.nushell = { lib, ... }: {
     home.sessionVariables = {
       EDITOR = lib.mkForce "nvim";
       VISUAL = lib.mkForce "nvim";

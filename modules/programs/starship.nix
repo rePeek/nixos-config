@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.starship = {
     programs.starship = {
       enable = true;
       enableFishIntegration = true;

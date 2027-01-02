@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.fzf = {
     programs.fzf = {
       enable = true;
 

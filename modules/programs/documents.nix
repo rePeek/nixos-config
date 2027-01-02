@@ -1,7 +1,7 @@
 # General document utility defaults for the desktop profile.
 # Evince, File Roller, and GNOME Text Editor are installed via nixpkgs.
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.documents =
     {
       config,
       lib,

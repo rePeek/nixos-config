@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.yazi = {
     programs.yazi = {
       enable = true;
       enableFishIntegration = true;

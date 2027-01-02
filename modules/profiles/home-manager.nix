@@ -12,11 +12,7 @@ in
       useUserPackages = true;
       backupFileExtension = "bkp";
 
-      sharedModules = [
-        inputs.nix-flatpak.homeManagerModules.nix-flatpak
-        m.cli
-        m.desktop
-      ];
+      sharedModules = [ m.desktop ];
 
       extraSpecialArgs = { inherit inputs; };
     };

@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.extra =
     {
       config,
       lib,

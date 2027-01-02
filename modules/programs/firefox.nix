@@ -1,6 +1,6 @@
 # General browser defaults for the desktop profile.
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.firefox =
     { lib, ... }:
     let
       mimeTypes = [

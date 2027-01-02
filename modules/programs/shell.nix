@@ -1,7 +1,7 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.shell = {
     home = {
-      shellAliases = import ./_aliases.nix;
+      shellAliases = import ./_shell-aliases.nix;
     };
 
     programs = {

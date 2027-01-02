@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.homeManager.cli = { pkgs, ... }: {
+  flake.modules.homeManager.cli-packages = { pkgs, ... }: {
     home.packages = with pkgs; [
       inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.default
       pi

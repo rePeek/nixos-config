@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.carapace = {
     programs.carapace = {
       enable = true;
       enableFishIntegration = true;

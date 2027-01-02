@@ -1,6 +1,6 @@
 # CS2 Home Manager module — deploys the launcher and autoexec.cfg.
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.cs2 =
     {
       config,
       lib,

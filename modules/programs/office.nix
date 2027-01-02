@@ -1,7 +1,7 @@
 # General office application defaults for the desktop profile.
 # LibreOffice is installed via nixpkgs.
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.office =
     { lib, pkgs, ... }:
     let
       writerMimeTypes = [

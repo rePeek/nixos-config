@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.btop = {
     programs.btop = {
       enable = true;
 

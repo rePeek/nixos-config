@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.cli = {
+  flake.modules.homeManager.zoxide = {
     programs.zoxide = {
       enable = true;
       enableFishIntegration = true;
