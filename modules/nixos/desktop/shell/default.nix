@@ -1,19 +1,12 @@
-{
-  hostUsernames ? [ ],
-  lib,
-  ...
-}:
-{
-  imports = [
-    ./pollen.nix
-  ];
-
-  options.custom.desktop = {
-    users = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = hostUsernames;
-      defaultText = lib.literalExpression "mkHost usernames";
-      description = "Users that receive the system desktop defaults through Home Manager.";
+_: {
+  flake.modules.nixos.desktop = { config, lib, ... }: {
+    options.custom.desktop = {
+      users = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = config.custom.users.enabled;
+        defaultText = lib.literalExpression "config.custom.users.enabled";
+        description = "Users that receive the system desktop defaults through Home Manager.";
+      };
     };
   };
 }

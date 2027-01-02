@@ -1,6 +1,7 @@
-{ lib, ... }:
-{
-  config = {
-    networking.networkmanager.enable = lib.mkDefault true;
+_: {
+  flake.modules.nixos.desktop = { lib, ... }: {
+    config = {
+      networking.networkmanager.enable = lib.mkDefault true;
+    };
   };
 }

@@ -1,8 +1,10 @@
-{
-  programs.zoxide = {
-    enable = true;
-    enableFishIntegration = true;
-    enableNushellIntegration = true;
-    options = [ "--cmd cd" ];
+_: {
+  flake.modules.homeManager.server = {
+    programs.zoxide = {
+      enable = true;
+      enableFishIntegration = true;
+      enableNushellIntegration = true;
+      options = [ "--cmd cd" ];
+    };
   };
 }

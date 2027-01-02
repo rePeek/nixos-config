@@ -5,6 +5,10 @@
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    flake-parts.url = "github:hercules-ci/flake-parts";
+
+    import-tree.url = "github:vic/import-tree";
+
     nixpi = {
       url = "path:./components/nixpi";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,91 +76,64 @@
       url = "path:./components/nvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =
-    {
-      nixpkgs,
-      home-manager,
-      git-hooks,
-      ...
-    }@inputs:
-    let
-      system = "x86_64-linux";
-      # Apply nixpi overlay for standalone HM config (NixOS hosts apply it via modules).
-      pkgs = import nixpkgs {
-        inherit system;
-        overlays = [ inputs.nixpi.overlays.default ];
-      };
-      preCommitCheck = git-hooks.lib.${system}.run {
-        src = ./.;
-        hooks = {
-          nixfmt.enable = true;
-          statix.enable = true;
-          deadnix.enable = true;
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+      { config, ... }:
+      let
+        system = "x86_64-linux";
+        pkgs = import inputs.nixpkgs {
+          inherit system;
+          overlays = [ inputs.nixpi.overlays.default ];
         };
-      };
-
-      myLib = import ./lib.nix {
-        inherit nixpkgs;
-        inherit home-manager;
-        inherit inputs;
-        inherit system;
-      };
-    in
-    {
-      checks.${system}.pre-commit-check = preCommitCheck;
-
-      devShells.${system}.default = pkgs.mkShell {
-        inherit (preCommitCheck) shellHook;
-
-        packages = with pkgs; [
-          git
-          just
-          nixfmt
-          statix
-          deadnix
+        homeManagerModules = config.flake.modules.homeManager;
+        preCommitCheck = inputs.git-hooks.lib.${system}.run {
+          src = ./.;
+          hooks = {
+            nixfmt.enable = true;
+            statix.enable = true;
+            deadnix.enable = true;
+          };
+        };
+      in
+      {
+        imports = [
+          inputs.flake-parts.flakeModules.modules
+          (inputs.import-tree ./modules)
+          (inputs.import-tree ./hosts)
         ];
 
-        buildInputs = preCommitCheck.enabledPackages;
-      };
+        systems = [ system ];
 
-      nixosConfigurations = {
-        amur = myLib.mkHost {
-          hostPath = ./hosts/amur;
-          usernames = [ "asen" ];
-          extraModules = [ inputs.leigod.nixosModules.default ];
+        flake = {
+          checks.${system}.pre-commit-check = preCommitCheck;
+
+          devShells.${system}.default = pkgs.mkShell {
+            inherit (preCommitCheck) shellHook;
+
+            packages = with pkgs; [
+              git
+              just
+              nixfmt
+              statix
+              deadnix
+            ];
+
+            buildInputs = preCommitCheck.enabledPackages;
+          };
+
+          homeConfigurations.root = inputs.home-manager.lib.homeManagerConfiguration {
+            inherit pkgs;
+            modules = [
+              inputs.stylix.homeModules.stylix
+              homeManagerModules.server
+              homeManagerModules.root
+            ];
+            extraSpecialArgs = { inherit inputs; };
+          };
         };
-
-        sumatran = myLib.mkHost {
-          hostPath = ./hosts/sumatran;
-          enableHomeManager = false;
-        };
-
-        malayan = myLib.mkHost {
-          hostPath = ./hosts/malayan;
-          enableHomeManager = false;
-        };
-
-        bengal = myLib.mkHost {
-          hostPath = ./hosts/bengal;
-          usernames = [ "asen" ];
-        };
-
-      };
-
-      # None nixos systerm
-      homeConfigurations."root" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
-        modules = [
-          inputs.stylix.homeModules.stylix
-          ./hosts/nixos-in-docker/root.nix
-        ];
-        extraSpecialArgs = {
-          inherit inputs;
-          nvimPkg = inputs.nvim.packages.${system}.default;
-        };
-      };
-    };
+      }
+    );
 }

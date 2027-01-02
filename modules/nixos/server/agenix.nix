@@ -1,26 +1,27 @@
-{
-  config,
-  inputs,
-  pkgs,
-  lib,
-  ...
-}:
+{ inputs, ... }: {
+  flake.modules.nixos.server =
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
+    let
+      cfg = config.custom.server.agenix;
+    in
+    {
+      imports = [
+        inputs.agenix.nixosModules.default
+      ];
 
-let
-  cfg = config.custom.server.agenix;
-in
-{
-  imports = [
-    inputs.agenix.nixosModules.default
-  ];
+      options.custom.server.agenix = {
+        enable = lib.mkEnableOption "agenix support";
+      };
 
-  options.custom.server.agenix = {
-    enable = lib.mkEnableOption "agenix support";
-  };
-
-  config = lib.mkIf cfg.enable {
-    environment.systemPackages = [
-      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-  };
+      config = lib.mkIf cfg.enable {
+        environment.systemPackages = [
+          inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+        ];
+      };
+    };
 }

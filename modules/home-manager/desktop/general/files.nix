@@ -1,60 +1,57 @@
 # General file manager defaults for the desktop profile.
-{
-  pkgs,
-  ...
-}:
+_: {
+  flake.modules.homeManager.desktop = { pkgs, ... }: {
+    config = {
+      home.packages = with pkgs; [
+        nemo
+      ];
 
-{
-  config = {
-    home.packages = with pkgs; [
-      nemo
-    ];
+      dconf.settings = {
+        "org/cinnamon/desktop/applications/terminal" = {
+          exec = "ghostty";
+          exec-arg = "-e";
+        };
+        "org/nemo/preferences" = {
+          always-use-browser = true;
+          close-device-view-on-device-eject = true;
+          date-font-choice = "auto-mono";
+          date-format = "iso";
+          last-server-connect-method = 3;
+          quick-renames-with-pause-in-between = true;
+          show-edit-icon-toolbar = false;
+          show-full-path-titles = false;
+          show-hidden-files = true;
+          show-home-icon-toolbar = true;
+          show-new-folder-icon-toolbar = true;
+          show-open-in-terminal-toolbar = false;
+          show-search-icon-toolbar = false;
+          show-show-thumbnails-toolbar = false;
+          thumbnail-limit = 10485760;
+        };
+        "org/nemo/preferences/menu-config" = {
+          background-menu-open-as-root = false;
+          selection-menu-open-as-root = false;
+          selection-menu-open-in-terminal = false;
+          selection-menu-scripts = false;
+        };
+        "org/nemo/search" = {
+          search-reverse-sort = false;
+          search-sort-column = "name";
+        };
+        "org/nemo/window-state" = {
+          maximized = true;
+          network-expanded = true;
+          side-pane-view = "places";
+          sidebar-bookmark-breakpoint = 2;
+          sidebar-width = 220;
+          start-with-sidebar = true;
+        };
+      };
 
-    dconf.settings = {
-      "org/cinnamon/desktop/applications/terminal" = {
-        exec = "ghostty";
-        exec-arg = "-e";
+      xdg.mimeApps = {
+        associations.added."inode/directory" = [ "nemo.desktop" ];
+        defaultApplications."inode/directory" = [ "nemo.desktop" ];
       };
-      "org/nemo/preferences" = {
-        always-use-browser = true;
-        close-device-view-on-device-eject = true;
-        date-font-choice = "auto-mono";
-        date-format = "iso";
-        last-server-connect-method = 3;
-        quick-renames-with-pause-in-between = true;
-        show-edit-icon-toolbar = false;
-        show-full-path-titles = false;
-        show-hidden-files = true;
-        show-home-icon-toolbar = true;
-        show-new-folder-icon-toolbar = true;
-        show-open-in-terminal-toolbar = false;
-        show-search-icon-toolbar = false;
-        show-show-thumbnails-toolbar = false;
-        thumbnail-limit = 10485760;
-      };
-      "org/nemo/preferences/menu-config" = {
-        background-menu-open-as-root = false;
-        selection-menu-open-as-root = false;
-        selection-menu-open-in-terminal = false;
-        selection-menu-scripts = false;
-      };
-      "org/nemo/search" = {
-        search-reverse-sort = false;
-        search-sort-column = "name";
-      };
-      "org/nemo/window-state" = {
-        maximized = true;
-        network-expanded = true;
-        side-pane-view = "places";
-        sidebar-bookmark-breakpoint = 2;
-        sidebar-width = 220;
-        start-with-sidebar = true;
-      };
-    };
-
-    xdg.mimeApps = {
-      associations.added."inode/directory" = [ "nemo.desktop" ];
-      defaultApplications."inode/directory" = [ "nemo.desktop" ];
     };
   };
 }

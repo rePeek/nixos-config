@@ -16,7 +16,6 @@
 .
 ├── flake.nix          # Flake 入口：开发环境、inputs、NixOS 主机和独立 Home Manager 配置
 ├── flake.lock         # Flake 输入锁文件
-├── lib.nix            # mkHost：统一组装 NixOS 主机、disko 和 Home Manager
 ├── justfile           # 常用部署、更新、清理和密钥管理命令
 ├── components/        # Git submodule 组件
 │   └── nixpi/         # Pi coding agent Nix wrapper (submodule)
@@ -27,7 +26,7 @@
 
 ### 2.2 Flake 输出与主机
 
-`flake.nix` 通过 `lib.nix` 中的 `mkHost` 创建 NixOS 配置。`mkHost` 默认导入目标主机目录、`disko` 模块和 Home Manager 集成；可通过 `enableHomeManager = false` 关闭 Home Manager。
+仓库使用 flake-parts 和 import-tree 的 dendritic pattern：`flake.nix` 加载 `modules/` 和 `hosts/` 下的模块文件，可复用模块通过 `flake.modules.nixos.*` 或 `flake.modules.homeManager.*` 发布，主机在 `flake.nixosConfigurations.<host>` 中以显式模块列表组合 disko、profile、主机模块和（按需启用的）Home Manager 模块。`amur` 和 `bengal` 启用 Home Manager，`sumatran` 和 `malayan` 不启用。
 
 | Flake 输出 | 主机目录 | Home Manager 用户 | 用途 |
 | --- | --- | --- | --- |
@@ -93,7 +92,6 @@ modules/nixos/
 │   ├── theme.nix
 │   ├── core/                    # 图形、音频、蓝牙、输入法、字体、基础工具和 Wayland portal
 │   ├── shell/                   # Pollen 桌面会话和 greetd 登录界面
-└── home-manager.nix             # 加载用户 Home Manager role 并应用主机级 custom.home.users.* 默认值
 ```
 
 用户级模块位于 `modules/home-manager/`：
@@ -168,12 +166,13 @@ modules/user/
 
 ### 3.2 导入方式
 
-- 主机入口通过 `../../modules/nixos/core`、`server` 或 `desktop` 导入公共 NixOS 配置；不要在主机里手动拼同一组公共模块。
+- 每个模块文件直接定义 `flake.modules.<class>.<profile>`；`import-tree` 自动加载 `modules/` 和 `hosts/` 下非 `_` 开头的 Nix 文件，子模块通过同一 profile 合并，不再需要手写目录 `default.nix` 聚合入口。
+- 主机入口在 `flake.modules.nixos.<host>` 中定义主机硬件和服务，并在 `flake.nixosConfigurations.<host>` 的 `modules` 中显式组合 `disko`、`core`、`server`、`desktop`、Home Manager 和主机模块；不要依赖隐式主机组装。
 - 主机硬件事实集中在 `hosts/<host>/hardware/default.nix` 中，包括 `nixos-hardware` 的机型或通用硬件模块；可复用系统能力在主机入口中通过 `custom.core.*`、`custom.server.*` 和 `custom.desktop.*` 声明。
 - 启动模式通过 `custom.boot.mode` 声明为 `"uefi"` 或 `"bios"`。
 - `core` profile 不创建个人用户，默认启用 Tailscale；`server` profile 在 core 上增加系统用户和通用服务选项；`desktop` profile 在 server 上默认启用图形、音频和蓝牙能力。
 - 其他主机按需导入具体服务文件，避免无意启用桌面或 Jellyfin 等服务。
-- 用户定义位于 `modules/user/<username>/`，其中 `nixos.nix` 是系统账号 profile，`home.nix` 是 Home Manager 用户身份 profile；由 `modules/nixos/server/default.nix` 和 `modules/nixos/home-manager.nix` 自动加载。桌面主机上的用户默认采用 `desktop` role，其他主机采用 `server` role。主机专属用户默认值放在主机入口的 `custom.home.users.<username>`。
+- 用户定义位于 `modules/user/<username>/`，其中 `nixos.nix` 向 `flake.modules.nixos.server` 合并系统账号配置，`home.nix` 发布 `flake.modules.homeManager.<username>` 用户身份 profile；启用 Home Manager 的主机显式组合所需用户 profile，并直接在 `home-manager.users.<username>` 中写主机差异。
 - 外部 Flake 输入通过 `inputs` 参数使用；Nixpkgs 软件包统一通过 `pkgs` 使用。
 - 不要直接引用 `<nixpkgs>` 全局路径。
 
@@ -184,12 +183,12 @@ modules/user/
 - 模块内部负责把 `custom.*` profile 展开为具体的 `hardware.*`、`services.*`、`programs.*`、`virtualisation.*` 等原生配置；主机文件只保留 profile 选择和无法抽象的机器事实，例如 PCI Bus ID、UUID、hostname、用户名和端口。
 - 可复用模块应提供保守默认值，避免启用只有特定硬件、特定角色或特定部署场景才需要的能力；这类能力应通过明确的 role、mode 或子 profile 开启。
 - 系统用户账号定义放在 `modules/user/<username>/nixos.nix`，server 和 desktop 主机通过 `custom.users.enabled` 声明启用哪些用户；主机专属 groups 或 SSH authorized keys 通过对应用户子选项追加，不再为每台主机维护重复的 `user.nix`。
-- Home Manager 用户身份差异放在 `modules/user/<username>/home.nix`；用户环境 role 放在 `modules/home-manager/server/` 和 `modules/home-manager/desktop/`；主机只通过 `custom.home.users.<username>` 声明额外用户包、Umbriel 显示器设置等主机差异，不再为每台主机维护重复的 `users/<username>.nix`。
+- Home Manager 用户身份差异放在 `modules/user/<username>/home.nix`；用户环境 role 放在 `modules/home-manager/server/` 和 `modules/home-manager/desktop/`；主机直接在 `home-manager.users.<username>` 中声明额外用户包、Umbriel 显示器设置等主机差异，不再为每台主机维护重复的 `users/<username>.nix`。
 
 ### 3.4 命名
 
 - 新文件和自定义属性优先使用小写字母与短横线组成的 kebab-case。
-- 自定义模块选项沿用现有命名空间，例如 `custom.server.virtualization.*`、`custom.server.mihomo.enable`、`custom.server.cpa.enable`、`custom.desktop.gaming.enable` 和 `custom.home.users.<name>.*`。
+- 自定义模块选项沿用现有命名空间，例如 `custom.server.virtualization.*`、`custom.server.mihomo.enable`、`custom.server.cpa.enable` 和 `custom.desktop.gaming.enable`。
 - 新增自定义选项时，优先使用清晰、统一的命名空间；不要为了一致性顺手重命名已有公开选项。
 
 ## 4. 常用工作流
@@ -214,7 +213,7 @@ nixfmt <files...>
 2. 系统级软件包优先加入 `modules/nixos/core/packages.nix` 或对应服务模块。
 3. 公共用户级软件包优先加入 `modules/home-manager/server/` 下合适模块。
 4. 所有桌面用户固定安装的图形软件加入 `modules/home-manager/desktop/general/`；由主机选择的额外图形软件加入 `modules/home-manager/desktop/extra/`。
-5. 需要 NixOS 系统集成的图形能力放入 `modules/nixos/desktop/`；仅单个用户或主机需要的软件放入对应主机入口的 `custom.home.users.<username>.extraPackages`。
+5. 需要 NixOS 系统集成的图形能力放入 `modules/nixos/desktop/`；仅单个用户或主机需要的软件放入对应主机配置的 `home-manager.users.<username>.home.packages`。
 6. 使用 `nix search nixpkgs <package>` 确认包名。
 
 ### 4.3 添加或修改系统服务
@@ -229,10 +228,9 @@ nixfmt <files...>
 
 1. 创建 `hosts/<host>/default.nix`。
 2. 按需添加 `hardware/` 和网络模块。
-3. 在主机入口导入合适的 `modules/nixos/core`、`server` 或 `desktop` profile，通过 `custom.users.enabled` 声明系统用户，并按需配置 `custom.home.users.<username>`。
-4. 在 `flake.nix` 中通过 `myLib.mkHost` 注册输出。
-5. 需要 Home Manager 时传入 `usernames`；否则设置 `enableHomeManager = false`。
-6. 运行 `nixos-rebuild dry-build --flake .#<flake-output>`。
+3. 在 `hosts/<host>/default.nix` 中定义 `flake.modules.nixos.<host>` 和 `flake.nixosConfigurations.<host>`，在 `modules` 列表中显式组合 disko、需要的 profile 和主机模块，并通过 `custom.users.enabled` 声明系统用户。
+4. 需要 Home Manager 时在主机配置中加入 `home-manager` 及其 server/desktop/用户模块，并直接在 `home-manager.users.<username>` 中写主机差异；不需要时不要加入这些模块。
+5. 运行 `nixos-rebuild dry-build --flake .#<flake-output>`。
 
 ### 4.5 更新依赖
 

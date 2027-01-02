@@ -1,46 +1,46 @@
-_:
+_: {
+  flake.modules.nixos.bengal = _: {
+    disko.devices = {
+      disk = {
+        main = {
+          device = "/dev/nvme0n1";
+          type = "disk";
 
-{
-  disko.devices = {
-    disk = {
-      main = {
-        device = "/dev/nvme0n1";
-        type = "disk";
+          content = {
+            type = "gpt";
 
-        content = {
-          type = "gpt";
+            partitions = {
+              ESP = {
+                size = "512M";
+                type = "EF00";
 
-          partitions = {
-            ESP = {
-              size = "512M";
-              type = "EF00";
-
-              content = {
-                type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot";
-                mountOptions = [
-                  "umask=0077"
-                ];
+                content = {
+                  type = "filesystem";
+                  format = "vfat";
+                  mountpoint = "/boot";
+                  mountOptions = [
+                    "umask=0077"
+                  ];
+                };
               };
-            };
 
-            swap = {
-              size = "4G";
+              swap = {
+                size = "4G";
 
-              content = {
-                type = "swap";
-                randomEncryption = false;
+                content = {
+                  type = "swap";
+                  randomEncryption = false;
+                };
               };
-            };
 
-            root = {
-              size = "100%";
+              root = {
+                size = "100%";
 
-              content = {
-                type = "filesystem";
-                format = "ext4";
-                mountpoint = "/";
+                content = {
+                  type = "filesystem";
+                  format = "ext4";
+                  mountpoint = "/";
+                };
               };
             };
           };

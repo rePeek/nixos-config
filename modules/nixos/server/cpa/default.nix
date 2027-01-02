@@ -1,14 +1,12 @@
 # CLIProxyAPI — NixOS module entry.
-{ lib, ... }:
+_: {
+  flake.modules.nixos.server =
+    { lib, ... }:
+    let
+      cfg = lib.mkEnableOption "CLIProxyAPI service";
+    in
+    {
 
-let
-  cfg = lib.mkEnableOption "CLIProxyAPI service";
-in
-{
-  imports = [
-    ./config.nix
-    ./service.nix
-  ];
-
-  options.custom.server.cpa.enable = cfg;
+      options.custom.server.cpa.enable = cfg;
+    };
 }

@@ -1,30 +1,27 @@
 # Configure kernel package choices for hosts that explicitly enable them.
-{
-  config,
-  inputs,
-  lib,
-  ...
-}:
+{ inputs, ... }: {
+  flake.modules.nixos.core =
+    { config, lib, ... }:
+    let
+      cfg = config.custom.core.kernel.cachyos;
+    in
+    {
+      options.custom.core.kernel.cachyos = {
+        enable = lib.mkEnableOption "CachyOS kernel support";
 
-let
-  cfg = config.custom.core.kernel.cachyos;
-in
-{
-  options.custom.core.kernel.cachyos = {
-    enable = lib.mkEnableOption "CachyOS kernel support";
+        package = lib.mkOption {
+          type = lib.types.nullOr lib.types.raw;
+          default = null;
+          description = "CachyOS kernel package set selected by this host.";
+        };
+      };
 
-    package = lib.mkOption {
-      type = lib.types.nullOr lib.types.raw;
-      default = null;
-      description = "CachyOS kernel package set selected by this host.";
+      config = lib.mkIf cfg.enable {
+        nixpkgs.overlays = [
+          inputs.nix-cachyos-kernel.overlays.pinned
+        ];
+
+        boot.kernelPackages = lib.mkIf (cfg.package != null) cfg.package;
+      };
     };
-  };
-
-  config = lib.mkIf cfg.enable {
-    nixpkgs.overlays = [
-      inputs.nix-cachyos-kernel.overlays.pinned
-    ];
-
-    boot.kernelPackages = lib.mkIf (cfg.package != null) cfg.package;
-  };
 }

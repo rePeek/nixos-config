@@ -1,7 +1,9 @@
-{
-  programs.carapace = {
-    enable = true;
-    enableFishIntegration = true;
-    enableNushellIntegration = true;
+_: {
+  flake.modules.homeManager.server = {
+    programs.carapace = {
+      enable = true;
+      enableFishIntegration = true;
+      enableNushellIntegration = true;
+    };
   };
 }

@@ -1,9 +1,10 @@
 # Desktop-independent Wayland portal defaults.
-{ pkgs, ... }:
-{
-  xdg.portal = {
-    enable = true;
-    xdgOpenUsePortal = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+_: {
+  flake.modules.nixos.desktop = { pkgs, ... }: {
+    xdg.portal = {
+      enable = true;
+      xdgOpenUsePortal = true;
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+    };
   };
 }

@@ -1,17 +1,17 @@
 # fonts.nix
 # Install baseline fonts required by both desktop and server workloads.
-{ pkgs, ... }:
+_: {
+  flake.modules.nixos.core = { pkgs, ... }: {
+    fonts = {
+      fontDir.enable = true;
 
-{
-  fonts = {
-    fontDir.enable = true;
-
-    packages = with pkgs; [
-      noto-fonts
-      noto-fonts-color-emoji
-      source-han-mono
-      source-han-sans
-      source-han-serif
-    ];
+      packages = with pkgs; [
+        noto-fonts
+        noto-fonts-color-emoji
+        source-han-mono
+        source-han-sans
+        source-han-serif
+      ];
+    };
   };
 }
