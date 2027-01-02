@@ -10,7 +10,6 @@
     ./documents.nix
     ./files.nix
     ./flatpak.nix
-    ./input-method.nix
     ./media.nix
     ./office.nix
     ./terminal.nix

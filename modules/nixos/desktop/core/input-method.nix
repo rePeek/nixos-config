@@ -50,13 +50,52 @@ in
           pkgs.fcitx5-gtk
           pkgs.qt6Packages.fcitx5-qt
         ];
+
+        settings = {
+          inputMethod = {
+            GroupOrder."0" = "Default";
+
+            "Groups/0" = {
+              Name = "Default";
+              "Default Layout" = "us";
+              DefaultIM = "shuangpin";
+            };
+
+            "Groups/0/Items/0" = {
+              Name = "keyboard-us";
+              Layout = "null";
+            };
+
+            "Groups/0/Items/1" = {
+              Name = "shuangpin";
+              Layout = "null";
+            };
+
+            "Groups/0/Items/2" = {
+              Name = "pinyin";
+              Layout = "null";
+            };
+          };
+
+          addons = {
+            pinyin.globalSection.ShuangpinProfile = "Xiaohe";
+            wayland.globalSection."Allow Overriding System XKB Settings" = false;
+          };
+        };
       };
     };
 
     environment = {
       systemPackages = [
         fcitx5KeyboardIconLinks
+        pkgs.qt6Packages.fcitx5-configtool
       ];
+
+      sessionVariables = {
+        GLFW_IM_MODULE = lib.mkDefault "ibus";
+        QT_IM_MODULE = lib.mkDefault "fcitx";
+        SDL_IM_MODULE = lib.mkDefault "fcitx";
+      };
     };
   };
 }
