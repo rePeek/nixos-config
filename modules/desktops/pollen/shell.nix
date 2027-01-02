@@ -81,6 +81,9 @@
             padding = 10;
             widget_spacing = 10;
             scale = 1.0;
+            auto_hide = "on";
+            auto_hide_reserve_space = true;
+            show_on_workspace_switch = false;
             start = [
               "session"
               "workspaces"
