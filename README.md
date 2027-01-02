@@ -32,11 +32,10 @@ git submodule update --init --recursive
 │   └── sumatran/       # 家用服务器、网关和媒体服务
 ├── modules/
 │   ├── profiles/       # core、server、desktop、cli 和 Home Manager 集成组合
-│   ├── system/         # 系统级功能：启动、Nix、网络、音频、蓝牙、图形、输入法和 Flatpak 等
-│   ├── hardware/       # 硬件相关功能：CachyOS 内核和 NVIDIA
+│   ├── system/         # 系统级功能：启动、Nix、网络、音频、蓝牙、图形、输入法、CachyOS 内核和 Flatpak 等
 │   ├── services/       # 后台服务：agenix、mihomo、虚拟化、SSH 和 Bili-Sync 等
 │   ├── programs/       # CLI 与桌面程序：shell、Helix、Firefox、终端、媒体和游戏
-│   ├── desktops/       # 桌面环境：Pollen、Umbriel、登录器、主题和壁纸
+│   ├── desktops/       # 桌面环境：Pollen、Umbriel、登录器、主题、壁纸、头像和 NVIDIA 集成
 │   └── users/          # 可复用的系统与 Home Manager 用户定义
 ├── secrets/            # agenix 声明和加密的 .age 文件
 ├── flake.nix           # Flake inputs、开发环境和输出
@@ -62,7 +61,7 @@ git submodule update --init --recursive
 
 - 主机入口为 `hosts/<host>/default.nix`，主机硬件事实保留在 `hosts/<host>/hardware/`。
 - 仅单台机器使用的网络和服务配置保留在对应的 `hosts/<host>/` 下；例如 `sumatran` 的网络和媒体服务、`amur` 的 ComfyUI。
-- 功能模块按领域放在 `modules/system/`、`modules/hardware/`、`modules/services/`、`modules/programs/`、`modules/desktops/` 和 `modules/users/`；需要同时提供 NixOS 与 Home Manager 实现的功能在同一个文件中定义 `flake.modules.nixos.*` 和 `flake.modules.homeManager.*`。
+- 功能模块按领域放在 `modules/system/`、`modules/services/`、`modules/programs/`、`modules/desktops/` 和 `modules/users/`；需要同时提供 NixOS 与 Home Manager 实现的功能在同一个文件中定义 `flake.modules.nixos.*` 和 `flake.modules.homeManager.*`。
 - `modules/profiles/` 只负责组合功能模块：`core`、`server`、`desktop`、`cli` 以及 Home Manager 集成；主机只选择 profile 并保留机器事实。
 - 用户定义位于 `modules/users/<name>/default.nix`。`asen` 同时定义系统账户 `flake.modules.nixos.user-asen` 和个人 Home Manager 配置 `flake.modules.homeManager.asen`；主机级 Home Manager 覆盖仍写在主机配置的 `home-manager.users.<name>` 中，例如额外包、额外桌面应用和 Umbriel 显示器设置。
 - `desktop` profile 负责桌面主机的 Home Manager 集成与通用桌面用户模块；`desktop-pollen` 自动注入对应的 Pollen 用户模块，主机不再重复配置 `home-manager.sharedModules`。

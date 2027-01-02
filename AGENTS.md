@@ -77,6 +77,7 @@ modules/
 │   ├── packages.nix
 │   ├── audio.nix
 │   ├── bluetooth.nix
+│   ├── cachyos.nix
 │   ├── graphics.nix
 │   ├── input-method.nix
 │   ├── flatpak.nix              # 同时定义 NixOS 与 Home Manager 实现
@@ -100,7 +101,7 @@ modules/
 │   └── ...
 ├── desktops/                    # 桌面环境实现
 │   ├── avatar.nix
-│   ├── users.nix
+│   ├── nvidia.nix
 │   └── pollen/                  # Pollen、Umbriel、登录器、主题和壁纸
 └── users/                       # 用户定义
     └── asen/
@@ -146,14 +147,14 @@ modules/
 
 ### 3.1 修改位置
 
-- 按功能选择目录：系统基础能力放 `modules/system/`，硬件能力放 `modules/hardware/`，可选后台服务放 `modules/services/`，应用与用户环境放 `modules/programs/`，桌面环境放 `modules/desktops/`，用户定义放 `modules/users/`。
+- 按功能选择目录：系统基础能力与内核选择放 `modules/system/`，可选后台服务放 `modules/services/`，应用与用户环境放 `modules/programs/`，桌面环境放 `modules/desktops/`，用户定义放 `modules/users/`。
 - 同一功能需要 NixOS 和 Home Manager 两侧实现时放在同一个文件中，分别通过 `flake.modules.nixos.<feature>` 和 `flake.modules.homeManager.<feature>` 暴露，例如 `modules/system/flatpak.nix`。
 - `modules/profiles/` 只负责聚合功能模块和定义组合关系；不要在功能模块中把配置直接合并到 `desktop`、`server` 等 profile。
 - 可选通用服务优先定义 `options` 并使用 `lib.mkIf` 按需启用；系统用户账号由 `modules/system/users.nix` 提供启用选项，具体用户定义放 `modules/users/<name>/default.nix`。
 - CLI 和显示无关的 Home Manager 用户环境由 `modules/profiles/cli.nix` 组合，桌面 Home Manager 环境由 `modules/profiles/desktop.nix` 组合；没有 `core` 用户环境，因为 NixOS `core` 是无个人用户的最小主机层。
 - 所有 desktop 用户固定安装的 GUI 软件放入 `modules/programs/` 并在 `modules/profiles/desktop.nix` 的 Home Manager profile 中导入；可选 GUI 软件由 `modules/programs/extra.nix` 通过 `custom.desktop.extra.enable` 控制；CS2 由 `modules/programs/gaming/cs2.nix` 通过 `custom.desktop.cs2.enable` 控制。
 - Pollen 桌面系统与用户实现集中在 `modules/desktops/pollen/`，通过 `flake.modules.nixos.desktop-pollen` 和 `flake.modules.homeManager.desktop-pollen` 组合；主题和壁纸放在该目录，通用头像支持放在 `modules/desktops/avatar.nix`。
-- 输入法保持纯 NixOS 模块，位于 `modules/system/input-method.nix`；NVIDIA 在 `modules/hardware/nvidia.nix`，Steam/GameMode 在 `modules/programs/gaming/`。
+- 输入法保持纯 NixOS 模块，位于 `modules/system/input-method.nix`；NVIDIA 在 `modules/desktops/nvidia.nix`，Steam/GameMode 在 `modules/programs/gaming/`。
 - 仅单台机器使用的配置放入对应 `hosts/<host>/`。
 - 主机专属磁盘布局、UUID、initrd 驱动、固件开关和 `nixos-hardware` 导入保留在对应主机的 `hardware/`。
 
