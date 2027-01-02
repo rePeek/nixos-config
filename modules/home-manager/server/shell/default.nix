@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server = {
+  flake.modules.homeManager.cli = {
     home = {
       shellAliases = import ./_aliases.nix;
     };

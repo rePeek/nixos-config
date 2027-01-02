@@ -14,7 +14,7 @@ in
 
       sharedModules = [
         inputs.nix-flatpak.homeManagerModules.nix-flatpak
-        m.server
+        m.cli
         m.desktop
       ];
 

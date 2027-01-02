@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server = {
+  flake.modules.homeManager.cli = {
     programs.eza = {
       enable = true;
     };

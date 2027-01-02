@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server = { pkgs, ... }: {
+  flake.modules.homeManager.cli = { pkgs, ... }: {
     programs = {
       diff-so-fancy.enable = true;
       git = {

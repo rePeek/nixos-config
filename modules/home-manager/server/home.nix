@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server = {
+  flake.modules.homeManager.cli = {
     home = {
       stateVersion = "26.11"; # Please read the comment before changing.
     };

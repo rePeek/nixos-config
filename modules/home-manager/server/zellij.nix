@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server = { lib, pkgs, ... }: {
+  flake.modules.homeManager.cli = { lib, pkgs, ... }: {
     home.shellAliases = {
       zs = "zellij -s";
       za = "zellij a";

@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server =
+  flake.modules.homeManager.cli =
     {
       config,
       lib,

@@ -81,14 +81,13 @@
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
-      { config, ... }:
+      _:
       let
         system = "x86_64-linux";
         pkgs = import inputs.nixpkgs {
           inherit system;
           overlays = [ inputs.nixpi.overlays.default ];
         };
-        homeManagerModules = config.flake.modules.homeManager;
         preCommitCheck = inputs.git-hooks.lib.${system}.run {
           src = ./.;
           hooks = {
@@ -124,15 +123,6 @@
             buildInputs = preCommitCheck.enabledPackages;
           };
 
-          homeConfigurations.root = inputs.home-manager.lib.homeManagerConfiguration {
-            inherit pkgs;
-            modules = [
-              inputs.stylix.homeModules.stylix
-              homeManagerModules.server
-              homeManagerModules.root
-            ];
-            extraSpecialArgs = { inherit inputs; };
-          };
         };
       }
     );

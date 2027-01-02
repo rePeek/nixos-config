@@ -1,5 +1,5 @@
 _: {
-  flake.modules.homeManager.server = { pkgs, ... }: {
+  flake.modules.homeManager.cli = { pkgs, ... }: {
     programs.fish = {
       enable = true;
       interactiveShellInit = ''
