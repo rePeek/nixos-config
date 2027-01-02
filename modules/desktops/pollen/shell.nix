@@ -116,6 +116,12 @@
           };
         };
 
+        widget.clock = {
+          format = "%H:%M";
+          vertical_format = "%H\n%M";
+          tooltip_format = "%Y年%m月%d日 %A";
+        };
+
         idle.behavior = {
           lock = {
             enabled = true;
