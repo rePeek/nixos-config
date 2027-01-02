@@ -46,6 +46,7 @@
 
             appearance = {
               prefer_no_csd = true;
+              title_bar.mode = "off";
               border_width = 0;
               outer_border_width = 0;
               corner_radius = appearance.radius;
@@ -61,12 +62,7 @@
                 saturation = 1.1;
               };
 
-              shadow = {
-                enabled = true;
-                softness = 25;
-                offset_x = 0;
-                offset_y = 5;
-              };
+              shadow.enabled = false;
             };
 
             layout = {
