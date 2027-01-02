@@ -2,7 +2,6 @@
 { config, inputs, ... }:
 let
   nixosModules = config.flake.modules.nixos;
-  homeManagerModules = config.flake.modules.homeManager;
 in
 {
   flake.nixosConfigurations.amur = inputs.nixpkgs.lib.nixosSystem {
@@ -11,7 +10,6 @@ in
     modules = [
       inputs.disko.nixosModules.disko
       inputs.leigod.nixosModules.default
-      nixosModules.desktop-home
       nixosModules.desktop
       nixosModules.desktop-pollen
       nixosModules.user-asen
@@ -66,25 +64,21 @@ in
       };
     };
 
-    home-manager = {
-      sharedModules = [ homeManagerModules.desktop-pollen ];
+    home-manager.users.asen = {
+      home.packages = with pkgs; [
+        blender
+        libva-utils
+        mesa-demos
+        vulkan-tools
+        tdl
+      ];
 
-      users.asen = {
-        home.packages = with pkgs; [
-          blender
-          libva-utils
-          mesa-demos
-          vulkan-tools
-          tdl
-        ];
+      custom.desktop.extra.enable = true;
+      custom.desktop.cs2.enable = true;
 
-        custom.desktop.extra.enable = true;
-        custom.desktop.cs2.enable = true;
-
-        custom.desktop.umbriel.outputs.DP-2 = {
-          mode = "2560x1440@239.99";
-          scale = 1.25;
-        };
+      custom.desktop.umbriel.outputs.DP-2 = {
+        mode = "2560x1440@239.99";
+        scale = 1.25;
       };
     };
 

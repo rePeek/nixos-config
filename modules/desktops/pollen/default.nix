@@ -13,6 +13,8 @@ in
       m.nixos.avatar
     ];
 
+    home-manager.sharedModules = [ m.homeManager.desktop-pollen ];
+
     custom = {
       desktop.theme = {
         enable = lib.mkDefault true;

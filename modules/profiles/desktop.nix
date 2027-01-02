@@ -7,6 +7,7 @@ in
   flake.modules.nixos.desktop = {
     imports = [
       m.nixos.server
+      m.nixos.home-manager
       m.nixos.audio
       m.nixos.bluetooth
       m.nixos.desktop-base
@@ -20,10 +21,6 @@ in
       m.nixos.nvidia
       m.nixos.wayland
     ];
-  };
-
-  flake.modules.nixos.desktop-home = {
-    imports = [ m.nixos.home-manager ];
 
     home-manager.sharedModules = [ m.homeManager.desktop ];
   };

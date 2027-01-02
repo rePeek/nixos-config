@@ -1,7 +1,6 @@
 { config, inputs, ... }:
 let
   nixosModules = config.flake.modules.nixos;
-  homeManagerModules = config.flake.modules.homeManager;
 in
 {
   flake.nixosConfigurations.bengal = inputs.nixpkgs.lib.nixosSystem {
@@ -9,7 +8,6 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.disko.nixosModules.disko
-      nixosModules.desktop-home
       nixosModules.desktop
       nixosModules.desktop-pollen
       nixosModules.user-asen
@@ -52,14 +50,10 @@ in
       };
     };
 
-    home-manager = {
-      sharedModules = [ homeManagerModules.desktop-pollen ];
-
-      users.asen = {
-        custom.desktop.umbriel.outputs.DP-1 = {
-          scale = 1.25;
-          transform = "180";
-        };
+    home-manager.users.asen = {
+      custom.desktop.umbriel.outputs.DP-1 = {
+        scale = 1.25;
+        transform = "180";
       };
     };
 
