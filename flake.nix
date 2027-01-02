@@ -81,7 +81,7 @@
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
-      _:
+      { config, ... }:
       let
         system = "x86_64-linux";
         pkgs = import inputs.nixpkgs {
@@ -107,7 +107,14 @@
         systems = [ system ];
 
         flake = {
-          checks.${system}.pre-commit-check = preCommitCheck;
+          checks.${system} = {
+            pre-commit-check = preCommitCheck;
+            amur = config.flake.nixosConfigurations.amur.config.system.build.toplevel;
+            bengal = config.flake.nixosConfigurations.bengal.config.system.build.toplevel;
+            malayan = config.flake.nixosConfigurations.malayan.config.system.build.toplevel;
+            sumatran = config.flake.nixosConfigurations.sumatran.config.system.build.toplevel;
+            docker = config.flake.homeConfigurations.root.activationPackage;
+          };
 
           devShells.${system}.default = pkgs.mkShell {
             inherit (preCommitCheck) shellHook;
