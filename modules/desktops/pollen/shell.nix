@@ -39,7 +39,7 @@
         ];
       };
 
-      programs.gamemode.settings.custom = lib.mkIf config.custom.desktop.gaming.enable {
+      programs.gamemode.settings.custom = lib.mkIf config.programs.gamemode.enable {
         start = "${packages.pollen-desktop}/bin/pollen-msg caffeine-enable";
         end = "${packages.pollen-desktop}/bin/pollen-msg caffeine-disable";
       };
