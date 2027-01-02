@@ -73,7 +73,7 @@
         bar = {
           order = [ "default" ];
           default = {
-            position = "left";
+            position = "bottom";
             radius = appearance.radius + appearance.gap;
             concave_edge_corners = true;
             thickness = 44;
