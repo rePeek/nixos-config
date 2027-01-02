@@ -11,9 +11,11 @@ in
       m.bluetooth
       m.desktop-base
       m.desktop-fonts
+      m.desktop-users
       m.flatpak
       m.gaming
       m.graphics
+      m.herdr-desktop
       m.input-method
       m.network
       m.nvidia

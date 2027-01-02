@@ -1,6 +1,6 @@
 # Avatar component with AccountsService integration.
 _: {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.avatar =
     {
       config,
       lib,

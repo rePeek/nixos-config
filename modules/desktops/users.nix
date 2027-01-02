@@ -1,5 +1,5 @@
 _: {
-  flake.modules.nixos.desktop = { config, lib, ... }: {
+  flake.modules.nixos.desktop-users = { config, lib, ... }: {
     options.custom.desktop = {
       users = lib.mkOption {
         type = lib.types.listOf lib.types.str;

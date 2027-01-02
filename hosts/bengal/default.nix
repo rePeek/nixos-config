@@ -11,6 +11,7 @@ in
       inputs.disko.nixosModules.disko
       nixosModules.home-manager
       nixosModules.desktop
+      nixosModules.desktop-pollen
       nixosModules.bengal
     ];
   };
@@ -51,12 +52,16 @@ in
       };
     };
 
-    home-manager.users.asen = {
-      imports = [ homeManagerModules.asen ];
+    home-manager = {
+      sharedModules = [ homeManagerModules.desktop-pollen ];
 
-      custom.desktop.umbriel.outputs.DP-1 = {
-        scale = 1.25;
-        transform = "180";
+      users.asen = {
+        imports = [ homeManagerModules.asen ];
+
+        custom.desktop.umbriel.outputs.DP-1 = {
+          scale = 1.25;
+          transform = "180";
+        };
       };
     };
 

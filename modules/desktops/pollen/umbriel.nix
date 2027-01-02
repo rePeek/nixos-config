@@ -1,6 +1,20 @@
-# Pollen defaults; the desktop can save user overrides separately.
-{ inputs, ... }: {
-  flake.modules.homeManager.desktop =
+# Umbriel compositor and its Home Manager configuration.
+{ inputs, ... }:
+{
+  flake.modules.nixos.umbriel =
+    { pkgs, ... }:
+    let
+      packages = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
+    in
+    {
+      programs.umbriel = {
+        enable = true;
+        package = packages.umbriel;
+        portalPackage = packages.xdg-desktop-portal-umbriel;
+      };
+    };
+
+  flake.modules.homeManager.umbriel =
     {
       config,
       lib,
@@ -41,29 +55,6 @@
             "Mod+Shift+Print" = "screenshot-window";
             "Mod+W" = "spawn pollen-msg wallpaper-next";
             "Mod+Shift+W" = "spawn pollen-msg wallpaper-previous";
-          };
-        };
-
-        xdg.configFile."pollen/config.toml".source = toml.generate "pollen.toml" {
-          idle.behavior = {
-            lock = {
-              enabled = true;
-              timeout = 300;
-            };
-            screen-off = {
-              enabled = true;
-              timeout = 330;
-              locked_timeout = 30;
-            };
-          };
-          wallpaper = {
-            directory = "${config.home.homeDirectory}/${config.custom.desktop.defaults.wallpaper.collectionDirectory}";
-            automation = {
-              enabled = true;
-              order = "random";
-              # Pollen has no startup-only mode; use its maximum interval.
-              interval_seconds = 86400;
-            };
           };
         };
       };

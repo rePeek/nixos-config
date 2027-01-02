@@ -1,6 +1,6 @@
 # Stylix-backed desktop theme profile.
 { inputs, ... }: {
-  flake.modules.nixos.desktop =
+  flake.modules.nixos.pollen-theme =
     {
       config,
       lib,
@@ -47,7 +47,7 @@
           type = lib.types.nullOr lib.types.path;
           default = null;
           description = "Wallpaper image used by Stylix targets that support wallpaper integration.";
-          example = lib.literalExpression "../../assets/wallpapers/wallpaper.png";
+          example = lib.literalExpression "../../../assets/wallpapers/wallpaper.png";
         };
 
         imageScalingMode = lib.mkOption {

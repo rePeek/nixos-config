@@ -1,6 +1,7 @@
-# Pollen desktop session and its greetd entry point.
-{ inputs, ... }: {
-  flake.modules.nixos.desktop =
+# Pollen session environment and Home Manager configuration.
+{ inputs, ... }:
+{
+  flake.modules.nixos.pollen-shell =
     {
       config,
       lib,
@@ -11,12 +12,6 @@
       packages = inputs.pollen.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
-      programs.umbriel = {
-        enable = true;
-        package = packages.umbriel;
-        portalPackage = packages.xdg-desktop-portal-umbriel;
-      };
-
       environment.systemPackages = with packages; [
         pollen-session
         pollen-desktop
@@ -30,11 +25,7 @@
         defaultSession = lib.mkDefault "pollen";
         sessionPackages = [ packages.pollen-session ];
       };
-      services.greetd = {
-        enable = true;
-        useTextGreeter = true;
-        settings.default_session.command = "${lib.getExe pkgs.tuigreet} --time --remember --cmd ${lib.getExe packages.pollen-session}";
-      };
+
       systemd.packages = [ packages.pollen-session ];
 
       services.udisks2.enable = true;
@@ -51,6 +42,40 @@
       programs.gamemode.settings.custom = lib.mkIf config.custom.desktop.gaming.enable {
         start = "${packages.pollen-desktop}/bin/pollen-msg caffeine-enable";
         end = "${packages.pollen-desktop}/bin/pollen-msg caffeine-disable";
+      };
+    };
+
+  flake.modules.homeManager.pollen-shell =
+    {
+      config,
+      pkgs,
+      ...
+    }:
+    let
+      toml = pkgs.formats.toml { };
+    in
+    {
+      xdg.configFile."pollen/config.toml".source = toml.generate "pollen.toml" {
+        idle.behavior = {
+          lock = {
+            enabled = true;
+            timeout = 300;
+          };
+          screen-off = {
+            enabled = true;
+            timeout = 330;
+            locked_timeout = 30;
+          };
+        };
+        wallpaper = {
+          directory = "${config.home.homeDirectory}/${config.custom.desktop.defaults.wallpaper.collectionDirectory}";
+          automation = {
+            enabled = true;
+            order = "random";
+            # Pollen has no startup-only mode; use its maximum interval.
+            interval_seconds = 86400;
+          };
+        };
       };
     };
 }

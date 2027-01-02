@@ -13,6 +13,7 @@ in
       inputs.leigod.nixosModules.default
       nixosModules.home-manager
       nixosModules.desktop
+      nixosModules.desktop-pollen
       nixosModules.amur
     ];
   };
@@ -65,23 +66,27 @@ in
       };
     };
 
-    home-manager.users.asen = {
-      imports = [ homeManagerModules.asen ];
+    home-manager = {
+      sharedModules = [ homeManagerModules.desktop-pollen ];
 
-      home.packages = with pkgs; [
-        blender
-        libva-utils
-        mesa-demos
-        vulkan-tools
-        tdl
-      ];
+      users.asen = {
+        imports = [ homeManagerModules.asen ];
 
-      custom.desktop.extra.enable = true;
-      custom.desktop.cs2.enable = true;
+        home.packages = with pkgs; [
+          blender
+          libva-utils
+          mesa-demos
+          vulkan-tools
+          tdl
+        ];
 
-      custom.desktop.umbriel.outputs.DP-2 = {
-        mode = "2560x1440@239.99";
-        scale = 1.25;
+        custom.desktop.extra.enable = true;
+        custom.desktop.cs2.enable = true;
+
+        custom.desktop.umbriel.outputs.DP-2 = {
+          mode = "2560x1440@239.99";
+          scale = 1.25;
+        };
       };
     };
 

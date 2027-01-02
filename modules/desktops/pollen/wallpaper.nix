@@ -1,6 +1,6 @@
 # Link the shared wallpaper collection into each desktop user's home.
 _: {
-  flake.modules.homeManager.desktop =
+  flake.modules.homeManager.wallpaper =
     { config, lib, ... }:
     let
       cfg = config.custom.desktop.defaults.wallpaper;
@@ -27,7 +27,7 @@ _: {
       options.custom.desktop.defaults.wallpaper = {
         directory = lib.mkOption {
           type = lib.types.path;
-          default = ../../../../assets/wallpapers;
+          default = ../../../assets/wallpapers;
           description = "Directory containing wallpaper images for this user.";
         };
 
