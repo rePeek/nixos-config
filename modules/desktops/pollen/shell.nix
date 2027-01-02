@@ -121,6 +121,12 @@
           };
         };
 
+        osd.kinds = {
+          volume = false;
+          media_volume = false;
+          keyboard_layout = false;
+        };
+
         widget.clock = {
           format = "%H:%M";
           vertical_format = "%H\n%M";
