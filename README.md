@@ -31,14 +31,13 @@ git submodule update --init --recursive
 │   ├── nixos-in-docker/# 独立 Home Manager 配置
 │   └── sumatran/       # 家用服务器、网关和媒体服务
 ├── modules/
-│   ├── nixos/
-│   │   ├── core/       # 所有 NixOS 主机共享的基础能力
-│   │   ├── server/     # server profile 及可选通用服务
-│   │   └── desktop/    # desktop profile 和桌面系统集成
-│   ├── home-manager/
-│   │   ├── server/     # CLI、shell、Helix、Git、Zellij 和 LLM agents
-│   │   └── desktop/    # GUI 默认软件、额外软件和 CS2 配置
-│   └── user/           # 可复用的系统与 Home Manager 用户 profile
+│   ├── profiles/       # core、server、desktop、cli 和 Home Manager 集成组合
+│   ├── system/         # 系统级功能：启动、Nix、网络、音频、蓝牙、图形、输入法和 Flatpak 等
+│   ├── hardware/       # 硬件相关功能：CachyOS 内核和 NVIDIA
+│   ├── services/       # 后台服务：agenix、mihomo、虚拟化、SSH 和 Bili-Sync 等
+│   ├── programs/       # CLI 与桌面程序：shell、Helix、Firefox、终端、媒体和游戏
+│   ├── desktops/       # 桌面环境：Pollen、Umbriel、登录器、主题和壁纸
+│   └── users/          # 可复用的系统与 Home Manager 用户定义
 ├── secrets/            # agenix 声明和加密的 .age 文件
 ├── flake.nix           # Flake inputs、开发环境和输出
 ├── flake.lock          # Flake 输入锁文件
@@ -55,17 +54,18 @@ git submodule update --init --recursive
 | `nixosConfigurations.bengal` | `hosts/bengal/` | `asen` | 桌面主机，启用 agenix、FHS、Mihomo、CLIProxyAPI、Docker 和 AArch64 用户态模拟。 |
 | `nixosConfigurations.sumatran` | `hosts/sumatran/` | 无 | 家用服务器，提供 LAN 网络、dnsmasq、Docker、Mihomo、Bili-Sync 和 Jellyfin、Komga、Navidrome、OpenList 挂载等媒体服务。 |
 | `nixosConfigurations.malayan` | `hosts/malayan/` | 无 | 轻量远程主机，运行自托管 DERP 服务。 |
-| `homeConfigurations.root` | `hosts/nixos-in-docker/root.nix` | `root` | 供非 NixOS 环境使用的独立 Home Manager 配置。 |
+| `homeConfigurations.root` | `hosts/nixos-in-docker/default.nix` | `root` | 供非 NixOS 环境使用的独立 Home Manager 配置。 |
 
-每个主机在 `hosts/<host>/default.nix` 中通过 `flake.modules.nixos.<host>` 定义可复用的主机模块，并在 `flake.nixosConfigurations.<host>` 中组合该主机所需的 disko、core、server、desktop 和 Home Manager 模块。`amur` 和 `bengal` 启用 Home Manager 并使用 desktop role；`sumatran` 和 `malayan` 不启用 Home Manager。所有 NixOS 主机均包含 core profile；core 默认启用 Tailscale。server profile 在 core 之上提供系统用户、Pi overlay 和通用服务模块；desktop profile 则在 server 之上加入图形、音频、蓝牙、输入法、Flatpak、Wayland、主题和桌面 shell 集成。
+每个主机在 `hosts/<host>/default.nix` 中通过 `flake.modules.nixos.<host>` 定义主机模块，并在 `flake.nixosConfigurations.<host>` 中显式组合 disko、profile 和功能模块。`amur` 和 `bengal` 启用 Home Manager，使用 `desktop` 与 `desktop-home` profile，并额外导入 `desktop-pollen` 和 `user-asen`；`sumatran` 使用 `server` profile，`malayan` 使用 `core` profile，两者都不依赖 Home Manager。所有 NixOS 主机均包含 core profile；core 默认启用 Tailscale。server profile 在 core 之上提供系统用户、Pi overlay 和通用服务模块；desktop profile 则在 server 之上加入图形、音频、蓝牙、输入法、Flatpak、Wayland、主题和桌面 shell 集成；cli profile 组合命令行开发工具，供 Home Manager 用户使用。
 
 ## 配置约定
 
 - 主机入口为 `hosts/<host>/default.nix`，主机硬件事实保留在 `hosts/<host>/hardware/`。
 - 仅单台机器使用的网络和服务配置保留在对应的 `hosts/<host>/` 下；例如 `sumatran` 的网络和媒体服务、`amur` 的 ComfyUI。
-- 系统用户 profile 位于 `modules/user/<name>/nixos.nix`，由 `custom.users.enabled` 选择。
-- Home Manager 用户 profile 位于 `modules/user/<name>/home.nix`。有桌面角色的用户使用 `modules/home-manager/desktop/`，其他用户使用 `modules/home-manager/server/`。
-- 主机级 Home Manager 覆盖直接写在主机配置的 `home-manager.users.<name>` 属性集中，例如额外包、额外桌面应用和 Umbriel 显示器设置；共享用户身份仍保留在 `modules/user/<name>/home.nix`。
+- 功能模块按领域放在 `modules/system/`、`modules/hardware/`、`modules/services/`、`modules/programs/`、`modules/desktops/` 和 `modules/users/`；需要同时提供 NixOS 与 Home Manager 实现的功能在同一个文件中定义 `flake.modules.nixos.*` 和 `flake.modules.homeManager.*`。
+- `modules/profiles/` 只负责组合功能模块：`core`、`server`、`desktop`、`cli` 以及 Home Manager 集成；主机只选择 profile 并保留机器事实。
+- 用户定义位于 `modules/users/<name>/default.nix`。`asen` 同时定义系统账户 `flake.modules.nixos.user-asen` 和个人 Home Manager 配置 `flake.modules.homeManager.asen`；主机级 Home Manager 覆盖仍写在主机配置的 `home-manager.users.<name>` 中，例如额外包、额外桌面应用和 Umbriel 显示器设置。
+- `desktop-home` 负责桌面主机的 Home Manager 集成与通用桌面用户模块；Pollen 相关用户模块由主机在 `home-manager.sharedModules` 中显式加入 `desktop-pollen`。
 - `custom.*` 是仓库的意图层。主要命名空间包括 `custom.boot`、`custom.core.{kernel,power,tailscale}`、`custom.server.{agenix,bili-sync,cpa,fhs,mihomo,virtualization}`、`custom.desktop.{avatar,gaming,nvidia,theme}` 和 `custom.desktop.users`。Home Manager 还提供 `custom.desktop.{cs2,extra,umbriel}`。
 
 ## 开发与验证
