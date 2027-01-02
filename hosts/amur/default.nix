@@ -10,9 +10,9 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.disko.nixosModules.disko
-      inputs.home-manager.nixosModules.home-manager
       inputs.leigod.nixosModules.default
       nixosModules.core
+      nixosModules.home-manager
       nixosModules.server
       nixosModules.desktop
       nixosModules.amur
@@ -67,33 +67,23 @@ in
       };
     };
 
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      backupFileExtension = "bkp";
-      sharedModules = [
-        inputs.nix-flatpak.homeManagerModules.nix-flatpak
-        homeManagerModules.server
-        homeManagerModules.desktop
-        homeManagerModules.asen
+    home-manager.users.asen = {
+      imports = [ homeManagerModules.asen ];
+
+      home.packages = with pkgs; [
+        blender
+        libva-utils
+        mesa-demos
+        vulkan-tools
+        tdl
       ];
-      extraSpecialArgs = { inherit inputs; };
-      users.asen = {
-        home.packages = with pkgs; [
-          blender
-          libva-utils
-          mesa-demos
-          vulkan-tools
-          tdl
-        ];
 
-        custom.desktop.extra.enable = true;
-        custom.desktop.cs2.enable = true;
+      custom.desktop.extra.enable = true;
+      custom.desktop.cs2.enable = true;
 
-        custom.desktop.umbriel.outputs.DP-2 = {
-          mode = "2560x1440@239.99";
-          scale = 1.25;
-        };
+      custom.desktop.umbriel.outputs.DP-2 = {
+        mode = "2560x1440@239.99";
+        scale = 1.25;
       };
     };
 

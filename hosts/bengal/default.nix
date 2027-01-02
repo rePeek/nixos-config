@@ -9,8 +9,8 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.disko.nixosModules.disko
-      inputs.home-manager.nixosModules.home-manager
       nixosModules.core
+      nixosModules.home-manager
       nixosModules.server
       nixosModules.desktop
       nixosModules.bengal
@@ -53,22 +53,12 @@ in
       };
     };
 
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      backupFileExtension = "bkp";
-      sharedModules = [
-        inputs.nix-flatpak.homeManagerModules.nix-flatpak
-        homeManagerModules.server
-        homeManagerModules.desktop
-        homeManagerModules.asen
-      ];
-      extraSpecialArgs = { inherit inputs; };
-      users.asen = {
-        custom.desktop.umbriel.outputs.DP-1 = {
-          scale = 1.25;
-          transform = "180";
-        };
+    home-manager.users.asen = {
+      imports = [ homeManagerModules.asen ];
+
+      custom.desktop.umbriel.outputs.DP-1 = {
+        scale = 1.25;
+        transform = "180";
       };
     };
 
