@@ -2,6 +2,8 @@
 { config, ... }:
 let
   m = config.flake.modules;
+  gpgFingerprint = "F8D6A23D561E28EC2EB23E8FB8CF115BCA7F8C1A";
+  avatar = ../../../assets/avatars/asen.jpg;
 in
 {
   flake.modules.nixos.user-asen =
@@ -14,7 +16,6 @@ in
     }:
     let
       cfg = config.custom.users.asen;
-      gpgFingerprint = "F8D6A23D561E28EC2EB23E8FB8CF115BCA7F8C1A";
       hasDesktopAvatar = lib.hasAttrByPath [
         "custom"
         "desktop"
@@ -36,7 +37,7 @@ in
           users.enabled = [ "asen" ];
         }
         // lib.optionalAttrs hasDesktopAvatar {
-          desktop.avatar.users.asen = lib.mkDefault ../../../assets/avatars/asen.jpg;
+          desktop.avatar.users.asen = lib.mkDefault avatar;
         };
 
         home-manager.users.asen.imports = [ m.homeManager.asen ];
@@ -107,15 +108,15 @@ in
 
   flake.modules.homeManager.asen = _: {
     home.file = {
-      ".face".source = ../../../assets/avatars/asen.jpg;
-      ".face.icon".source = ../../../assets/avatars/asen.jpg;
+      ".face".source = avatar;
+      ".face.icon".source = avatar;
     };
 
     programs.git.settings = {
       user = {
         name = "rePeek";
         email = "senxlin@gmail.com";
-        signingKey = "F8D6A23D561E28EC2EB23E8FB8CF115BCA7F8C1A";
+        signingKey = gpgFingerprint;
       };
 
       commit.gpgSign = false;
