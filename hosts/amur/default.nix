@@ -11,9 +11,7 @@ in
     modules = [
       inputs.disko.nixosModules.disko
       inputs.leigod.nixosModules.default
-      nixosModules.core
       nixosModules.home-manager
-      nixosModules.server
       nixosModules.desktop
       nixosModules.amur
     ];

@@ -9,9 +9,7 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.disko.nixosModules.disko
-      nixosModules.core
       nixosModules.home-manager
-      nixosModules.server
       nixosModules.desktop
       nixosModules.bengal
     ];

@@ -12,7 +12,6 @@ in
     specialArgs = { inherit inputs; };
     modules = [
       inputs.disko.nixosModules.disko
-      nixosModules.core
       nixosModules.server
       nixosModules.sumatran
     ];
