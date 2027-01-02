@@ -82,8 +82,8 @@
               name = "LXGW WenKai";
             };
             sansSerif = {
-              package = pkgs.lxgw-wenkai;
-              name = "LXGW WenKai";
+              package = pkgs.inter;
+              name = "Inter";
             };
             monospace = {
               package = pkgs.maple-mono.NF-CN-unhinted;

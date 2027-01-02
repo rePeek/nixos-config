@@ -33,6 +33,7 @@ _: {
           # noto-fonts-cjk-serif # 思源宋体
 
           # Adobe 以 Source Han Sans/Serif 的名称发布此系列字体
+          inter # 无衬线字体，适合作为 UI 和网页默认西文字体
           source-sans # 无衬线字体，不含汉字。字族名叫 Source Sans 3，以及带字重的变体（VF）
           source-serif # 衬线字体，不含汉字。字族名叫 Source Serif 4，以及带字重的变体
           # Source Hans 系列汉字字体由 Adobe + Google 共同开发
@@ -62,7 +63,7 @@ _: {
             ];
             # SansSerif 也简写做 Sans, Sans 在法语中就是「without」或者「无」的意思
             sansSerif = [
-              "LXGW WenKai"
+              "Inter"
               "Source Sans 3"
               # 中文黑体回退
               "Source Han Sans SC" # 思源黑体
