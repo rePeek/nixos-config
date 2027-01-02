@@ -56,6 +56,28 @@
     in
     {
       xdg.configFile."pollen/config.toml".source = toml.generate "pollen.toml" {
+        bar = {
+          order = [ "default" ];
+          default = {
+            position = "top";
+            margin_ends = "5%";
+            widget_spacing = 10;
+            start = [
+              "workspaces"
+              "active_window"
+            ];
+            end = [
+              "tray"
+              "privacy"
+              "notifications"
+              "network"
+              "volume"
+              "battery"
+              "control-center"
+            ];
+          };
+        };
+
         idle.behavior = {
           lock = {
             enabled = true;
