@@ -68,7 +68,7 @@ modules/
 ├── profiles/                    # 配置组合入口
 │   ├── core.nix                 # 所有 NixOS 主机共享的基础能力
 │   ├── server.nix               # core + 通用服务模块
-│   ├── desktop.nix              # server + 图形桌面能力、desktop-home 和 HM desktop profile
+│   ├── desktop.nix              # server + 图形桌面能力和 HM desktop profile
 │   ├── cli.nix                  # CLI Home Manager 用户环境
 │   └── home-manager.nix         # NixOS 侧 Home Manager 集成
 ├── system/                      # 系统级功能
@@ -160,10 +160,10 @@ modules/
 ### 3.2 导入方式
 
 - 每个功能模块文件定义带唯一功能名的 `flake.modules.<class>.<feature>`；`import-tree` 自动加载 `modules/` 和 `hosts/` 下非 `_` 开头的 Nix 文件，功能模块之间通过 `modules/profiles/` 中的 `imports` 组合，不再把多个功能合并到同名 profile 模块。
-- 主机入口在 `flake.modules.nixos.<host>` 中定义主机硬件和服务，并在 `flake.nixosConfigurations.<host>` 的 `modules` 中显式组合 `disko`、profile、功能区模块和主机模块；不要依赖隐式主机组装。桌面主机使用 `desktop`、`desktop-home`、`desktop-pollen` 和 `user-asen`；Pollen 用户模块通过主机的 `home-manager.sharedModules` 加入 `desktop-pollen`。
+- 主机入口在 `flake.modules.nixos.<host>` 中定义主机硬件和服务，并在 `flake.nixosConfigurations.<host>` 的 `modules` 中显式组合 `disko`、profile、功能区模块和主机模块；不要依赖隐式主机组装。桌面主机使用 `desktop`、`desktop-pollen` 和 `user-asen`；`desktop` 负责注入通用桌面 Home Manager 模块，`desktop-pollen` 自动注入对应的 Pollen Home Manager 模块，主机不再重复配置 `sharedModules`。
 - 主机硬件事实集中在 `hosts/<host>/hardware/default.nix` 中，包括 `nixos-hardware` 的机型或通用硬件模块；可复用系统能力在主机入口中通过 `custom.core.*`、`custom.server.*` 和 `custom.desktop.*` 声明。
 - 启动模式通过 `custom.boot.mode` 声明为 `"uefi"` 或 `"bios"`。
-- `core` profile 不创建个人用户，默认启用 Tailscale；`server` profile 在 core 上增加通用服务模块；`desktop` profile 在 server 上增加图形、音频、蓝牙和桌面系统集成；`desktop-home` 只在需要 Home Manager 的桌面主机导入；`cli` profile 组合命令行用户环境。
+- `core` profile 不创建个人用户，默认启用 Tailscale；`server` profile 在 core 上增加通用服务模块；`desktop` profile 在 server 上增加 Home Manager 集成、图形、音频、蓝牙和桌面系统集成；`cli` profile 组合命令行用户环境。
 - 其他主机按需导入具体服务模块，避免无意启用桌面或 Jellyfin 等服务。
 - 用户定义位于 `modules/users/<username>/default.nix`，同时定义系统模块 `flake.modules.nixos.user-<username>`（系统账号、`custom.users.enabled` 和 Home Manager 用户绑定）与个人模块 `flake.modules.homeManager.<username>`；启用 Home Manager 的主机显式导入 `user-<username>`，并直接在 `home-manager.users.<username>` 中写主机差异。
 - 外部 Flake 输入通过 `inputs` 参数使用；Nixpkgs 软件包统一通过 `pkgs` 使用。
@@ -180,7 +180,7 @@ modules/
 
 ### 3.4 命名
 
-- 新文件和自定义属性优先使用小写字母与短横线组成的 kebab-case；`flake.modules` 中的功能模块名也使用 kebab-case，例如 `desktop-pollen`、`desktop-home` 和 `user-asen`。
+- 新文件和自定义属性优先使用小写字母与短横线组成的 kebab-case；`flake.modules` 中的功能模块名也使用 kebab-case，例如 `desktop-pollen` 和 `user-asen`。
 - 自定义模块选项沿用现有命名空间，例如 `custom.server.virtualization.*`、`custom.server.mihomo.enable`、`custom.server.cpa.enable` 和 `custom.desktop.gaming.enable`。
 - 新增自定义选项时，优先使用清晰、统一的命名空间；不要为了一致性顺手重命名已有公开选项。
 
@@ -222,8 +222,8 @@ nixfmt <files...>
 1. 创建 `hosts/<host>/default.nix`。
 2. 按需添加 `hardware/` 和网络模块。
 3. 在 `hosts/<host>/default.nix` 中定义 `flake.modules.nixos.<host>` 和 `flake.nixosConfigurations.<host>`，在 `modules` 列表中显式组合 disko、需要的 profile、功能区模块、用户模块和主机模块。
-4. 需要 Home Manager 时加入 `desktop-home`（或对应 Home Manager 集成模块）和 `user-<username>`，按需在主机配置的 `home-manager.sharedModules` 中加入环境模块（如 `desktop-pollen`），并直接在 `home-manager.users.<username>` 中写主机差异；不需要时不要加入这些模块。
-5. 运行 `nixos-rebuild dry-build --flake .#<flake-output>`。
+4. 需要 Home Manager 时加入 `desktop`（已包含 Home Manager 集成）和 `user-<username>`，环境模块由 profile 自动组合，并直接在 `home-manager.users.<username>` 中写主机差异；不需要时不要加入这些模块。
+5. 运行 `nix flake check --no-build` 与 `nixos-rebuild dry-build --flake .#<flake-output>`。
 
 ### 4.5 更新依赖
 

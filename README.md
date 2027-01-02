@@ -56,7 +56,7 @@ git submodule update --init --recursive
 | `nixosConfigurations.malayan` | `hosts/malayan/` | 无 | 轻量远程主机，运行自托管 DERP 服务。 |
 | `homeConfigurations.root` | `hosts/nixos-in-docker/default.nix` | `root` | 供非 NixOS 环境使用的独立 Home Manager 配置。 |
 
-每个主机在 `hosts/<host>/default.nix` 中通过 `flake.modules.nixos.<host>` 定义主机模块，并在 `flake.nixosConfigurations.<host>` 中显式组合 disko、profile 和功能模块。`amur` 和 `bengal` 启用 Home Manager，使用 `desktop` 与 `desktop-home` profile，并额外导入 `desktop-pollen` 和 `user-asen`；`sumatran` 使用 `server` profile，`malayan` 使用 `core` profile，两者都不依赖 Home Manager。所有 NixOS 主机均包含 core profile；core 默认启用 Tailscale。server profile 在 core 之上提供系统用户、Pi overlay 和通用服务模块；desktop profile 则在 server 之上加入图形、音频、蓝牙、输入法、Flatpak、Wayland、主题和桌面 shell 集成；cli profile 组合命令行开发工具，供 Home Manager 用户使用。
+每个主机在 `hosts/<host>/default.nix` 中通过 `flake.modules.nixos.<host>` 定义主机模块，并在 `flake.nixosConfigurations.<host>` 中显式组合 disko、profile 和功能模块。`amur` 和 `bengal` 使用包含 Home Manager 集成的 `desktop` profile，并额外导入 `desktop-pollen` 和 `user-asen`；`sumatran` 使用 `server` profile，`malayan` 使用 `core` profile，两者都不依赖 Home Manager。所有 NixOS 主机均包含 core profile；core 默认启用 Tailscale。server profile 在 core 之上提供系统用户、Pi overlay 和通用服务模块；desktop profile 则在 server 之上加入 Home Manager 集成、图形、音频、蓝牙、输入法、Flatpak、Wayland、主题和桌面 shell 集成；cli profile 组合命令行开发工具，供 Home Manager 用户使用。
 
 ## 配置约定
 
@@ -65,8 +65,8 @@ git submodule update --init --recursive
 - 功能模块按领域放在 `modules/system/`、`modules/hardware/`、`modules/services/`、`modules/programs/`、`modules/desktops/` 和 `modules/users/`；需要同时提供 NixOS 与 Home Manager 实现的功能在同一个文件中定义 `flake.modules.nixos.*` 和 `flake.modules.homeManager.*`。
 - `modules/profiles/` 只负责组合功能模块：`core`、`server`、`desktop`、`cli` 以及 Home Manager 集成；主机只选择 profile 并保留机器事实。
 - 用户定义位于 `modules/users/<name>/default.nix`。`asen` 同时定义系统账户 `flake.modules.nixos.user-asen` 和个人 Home Manager 配置 `flake.modules.homeManager.asen`；主机级 Home Manager 覆盖仍写在主机配置的 `home-manager.users.<name>` 中，例如额外包、额外桌面应用和 Umbriel 显示器设置。
-- `desktop-home` 负责桌面主机的 Home Manager 集成与通用桌面用户模块；Pollen 相关用户模块由主机在 `home-manager.sharedModules` 中显式加入 `desktop-pollen`。
-- `custom.*` 是仓库的意图层。主要命名空间包括 `custom.boot`、`custom.core.{kernel,power,tailscale}`、`custom.server.{agenix,bili-sync,cpa,fhs,mihomo,virtualization}`、`custom.desktop.{avatar,gaming,nvidia,theme}` 和 `custom.desktop.users`。Home Manager 还提供 `custom.desktop.{cs2,extra,umbriel}`。
+- `desktop` profile 负责桌面主机的 Home Manager 集成与通用桌面用户模块；`desktop-pollen` 自动注入对应的 Pollen 用户模块，主机不再重复配置 `home-manager.sharedModules`。
+- `custom.*` 是仓库的意图层。主要命名空间包括 `custom.boot`、`custom.core.{kernel,power,tailscale}`、`custom.server.{agenix,bili-sync,cpa,fhs,mihomo,virtualization}`、`custom.desktop.{avatar,gaming,nvidia,theme}`。Home Manager 还提供 `custom.desktop.{cs2,extra,umbriel}`。
 
 ## 开发与验证
 
@@ -76,7 +76,7 @@ git submodule update --init --recursive
 nix develop
 ```
 
-开发 shell 提供 `git`、`just`、`nixfmt`、`statix` 和 `deadnix`，并启用对应的 pre-commit hook。
+开发 shell 提供 `git`、`just`、`nixfmt`、`statix` 和 `deadnix`，并启用对应的 pre-commit hook。`flake.nix` 的 checks 同时包含全部主机 toplevel 与 Docker root Home Manager 配置的评估检查。
 
 构建或评估配置时，按变更范围选择最小充分验证：
 
